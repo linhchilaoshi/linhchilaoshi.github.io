@@ -224,8 +224,7 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       <div><label for="inName">Họ và tên</label><input id="inName" autocomplete="name" placeholder="VD: Nguyễn Văn An" maxlength="60"></div>
       <div><label for="inClass">Lớp</label><input id="inClass" placeholder="VD: 10A1" maxlength="30"></div>
       <div class="err" id="startErr"></div>
-      <button class="btn" id="btnStart">Học sinh: bắt đầu ôn tập →</button>
-      <button class="btn ghost" id="btnClass">🖥 Cô giáo: chiếu trên lớp</button>
+      <button class="btn" id="btnStart">Bắt đầu ôn tập →</button>
     </div>
     <div class="banner" id="demoBanner" hidden>Đang mở ở chế độ xem thử: kết quả chưa gửi lên Google Sheet.</div>
   </section>
@@ -234,7 +233,7 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   <section id="vVocab" class="sec" hidden>
     <h2>Ôn từ vựng</h2>
     <p class="sub">Bấm vào thẻ để lật xem nghĩa. Bấm 🔊 để nghe phát âm.</p>
-    <div class="vbar"><div class="chips" id="groupChips"></div><button class="btn" id="btnPres">🖥 Chiếu từng từ</button></div>
+    <div class="vbar"><div class="chips" id="groupChips"></div><button class="btn" id="btnPres">🔍 Xem từng từ</button></div>
     <div class="cards" id="cards"></div>
     <p class="hint">Ôn xong hãy sang <b>② Mẫu câu hỏi giá</b> rồi <b>③ Làm bài tập</b>.</p>
   </section>
@@ -406,7 +405,6 @@ setPy(store.get("py") !== "0");
 
 /* ===================== MÀN HÌNH BẮT ĐẦU ===================== */
 let student = null, startedAt = null, CLASSMODE = false;
-$("#btnClass").onclick = () => { CLASSMODE = true; $("#who").textContent = "Chiếu trên lớp"; $("#vStart").hidden = true; $("#tabs").hidden = false; $("#qSub").innerHTML = "Chế độ chiếu trên lớp: bấm đáp án là biết đúng/sai ngay, không gửi điểm. <button class='btn ghost' onclick='renderQuiz();scrollTo(0,0)'>Làm lại</button>"; show("vocab"); };
 $("#inName").value = store.get("name") || "";
 $("#inClass").value = store.get("class") || "";
 if (MODE === "demo") $("#demoBanner").hidden = false;

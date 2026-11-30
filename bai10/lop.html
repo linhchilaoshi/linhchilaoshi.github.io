@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 10 · 这儿的苹果真便宜 · Chiếu trên lớp</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3eefb; --card:#fff; --ink:#352c46; --soft:#7d7390; --line:#e5dcf2;
+  --brand:#7c5cd6; --brand-l:#ece5fb; --pink:#e9668f; --green:#3f9d64; --green-l:#e2f4e8;
+  --red:#d9485f; --red-l:#fde5e9; --yellow:#f4c651; --yellow-l:#fff4d3;
+  --zh:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.zh{font-family:var(--zh)}
+.py{color:var(--pink);font-size:.86em}
+body.no-py .py{display:none}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 80px}
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:17px;font-weight:800;flex:1;min-width:0}
+header h1 .zh{font-weight:500}
+.who{font-size:13px;color:var(--soft)}
+.pytog{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--brand-l);color:var(--brand)}
+.pytog .sw{width:34px;height:20px;border-radius:99px;background:#cfc3ea;position:relative;transition:.2s}
+.pytog .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+body:not(.no-py) .pytog .sw{background:var(--brand)}
+body:not(.no-py) .pytog .sw::after{left:16px}
+nav.tabs{max-width:860px;margin:0 auto;padding:0 16px 10px;display:flex;gap:8px;overflow-x:auto}
+nav.tabs button{white-space:nowrap;padding:8px 14px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:14px}
+nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+/* start */
+.start{background:var(--card);border-radius:20px;padding:28px 22px;margin-top:24px;box-shadow:0 8px 30px rgba(80,50,140,.08);text-align:center}
+.start .big{font-family:var(--zh);font-size:40px;font-weight:700;margin:6px 0}
+.start p{color:var(--soft)}
+.form{display:grid;gap:12px;max-width:380px;margin:22px auto 0;text-align:left}
+.form label{font-weight:700;font-size:14px}
+.form input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;font-size:16px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.err{color:var(--red);font-size:14px;min-height:20px}
+.parts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.parts span{font-size:13px;background:var(--brand-l);color:var(--brand);padding:4px 10px;border-radius:99px;font-weight:600}
+/* section */
+.sec h2{font-size:22px;font-weight:800;margin:18px 0 4px}
+.sec .sub{color:var(--soft);margin-bottom:14px;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600}
+.chips button.on{background:var(--yellow-l);border-color:var(--yellow)}
+/* flashcards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.fc{perspective:800px;height:170px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;background:#fff;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;gap:4px}
+.fc .front .w{font-family:var(--zh);font-size:38px;font-weight:500}
+.fc .front .py{font-size:17px}
+.fc .back{transform:rotateY(180deg);background:var(--brand-l);border:none}
+.fc .back .pos{font-size:12px;font-weight:700;color:var(--brand);background:#fff;padding:2px 8px;border-radius:99px}
+.fc .back .vi{font-weight:700;font-size:16px}
+.fc .back .w2{font-family:var(--zh);font-size:22px}
+.spk{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:var(--green-l);color:var(--green);display:grid;place-items:center;font-size:15px}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
+/* grammar review */
+.gp{background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px;border:1.5px solid var(--line)}
+.gp h3{font-size:18px;display:flex;gap:10px;align-items:center}
+.gp h3 .n{width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.gp .f{margin:10px 0;padding:8px 12px;background:var(--yellow-l);border-radius:10px;font-weight:600;font-size:15px}
+.ex{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.ex .t .z{font-family:var(--zh);font-size:19px}
+.ex .t .v{color:var(--soft);font-size:14px}
+.ex .spk{position:static;flex:none}
+.hl{color:var(--red);font-weight:700}
+/* quiz */
+.part{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.part h3{font-size:19px}
+.part .pts{font-size:13px;color:var(--soft)}
+.q{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;border:1.5px solid var(--line)}
+.q.ok{border-color:var(--green);background:#f7fcf8}
+.q.bad{border-color:var(--red);background:#fffafb}
+.q .head{display:flex;gap:10px;align-items:flex-start}
+.q .no{flex:none;min-width:30px;height:30px;padding:0 6px;border-radius:9px;background:var(--brand-l);color:var(--brand);font-weight:800;display:grid;place-items:center;font-size:14px}
+.q .stem{flex:1;min-width:0}
+.q .stem .z{font-family:var(--zh);font-size:21px}
+.q .stem .z .b{display:inline-block;min-width:54px;border-bottom:2px solid var(--ink);margin:0 4px}
+.q .head .spk{position:static;flex:none}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.opts.one{grid-template-columns:1fr}
+.opt{text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fbf9fe;display:flex;gap:8px;align-items:flex-start}
+.opt .k{flex:none;font-weight:800;color:var(--soft)}
+.opt .c{min-width:0}
+.opt .c .z{font-family:var(--zh);font-size:18px}
+.opt.sel{border-color:var(--brand);background:var(--brand-l)}
+.opt.right{border-color:var(--green);background:var(--green-l)}
+.opt.wrong{border-color:var(--red);background:var(--red-l)}
+.opts.locked .opt{cursor:default}
+.explain{margin-top:10px;font-size:14px;color:var(--soft)}
+.explain b{color:var(--green)}
+.submitbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:9}
+.submitbar .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.submitbar .prog{flex:1;font-size:14px;color:var(--soft)}
+.submitbar .bar{height:6px;border-radius:9px;background:var(--line);margin-top:4px;overflow:hidden}
+.submitbar .bar i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
+.confirm{background:var(--yellow-l);border:1.5px solid var(--yellow);border-radius:14px;padding:12px 14px;margin:14px 0;display:none}
+.confirm.show{display:block}
+.confirm .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+/* result */
+.result{background:#fff;border-radius:20px;padding:22px;margin:18px 0;text-align:center;border:2px solid var(--brand)}
+.result .score{font-size:56px;font-weight:800;color:var(--brand);line-height:1.1}
+.result table{margin:14px auto 0;border-collapse:collapse;font-size:15px}
+.result td{padding:4px 12px;text-align:left}
+.result td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.save{margin-top:12px;font-weight:700}
+.save.ok{color:var(--green)} .save.fail{color:var(--red)} .save.wait{color:var(--soft)}
+.banner{background:var(--yellow-l);border:1px solid var(--yellow);border-radius:10px;padding:8px 12px;font-size:13px;margin-top:12px}
+.bigpart{margin:28px 0 4px;padding:12px 16px;border-radius:14px;background:var(--brand);color:#fff;display:flex;flex-direction:column}
+.bigpart b{font-size:20px;letter-spacing:.5px}
+.bigpart span{font-size:14px;opacity:.9}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.bank>span{background:#fff;border:1.5px dashed var(--brand);border-radius:10px;padding:4px 10px}
+.bank .zh{font-size:18px}
+.ctx{position:relative;background:var(--yellow-l);border:1.5px solid var(--yellow);border-radius:16px;padding:14px 16px 14px 16px;margin:0 0 12px}
+.ctx .z{font-family:var(--zh);font-size:19px;line-height:1.8;padding-right:44px}
+.ctx .z .b{display:inline-block;min-width:54px;border-bottom:2px solid var(--ink);margin:0 4px}
+.ctx .py{margin-top:6px;line-height:1.6}
+.ctx .spk{position:absolute;top:10px;right:10px}
+.opts.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:520px){.opts.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+[hidden]{display:none!important}
+header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){
+  .opts{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fc{height:140px}.fc .front .w{font-size:30px}.fc .back .vi{font-size:14px}
+  .start .big{font-size:30px}
+  header h1{font-size:15px}
+  .who{order:3;width:100%;margin-top:-4px}
+}
+/* ===== CHỮ TO CHO MÁY CHIẾU ===== */
+.vbar{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}.vbar .chips{margin:0}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fc,.fc .in{height:auto}
+.fc .in{display:grid;height:100%}
+.fc .face{position:relative;inset:auto;grid-area:1/1;min-width:0}
+.fc .front{padding:0 0 10px;overflow:hidden;justify-content:flex-start}
+.fc .front img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.fc .front .w{font-size:34px;font-weight:700;line-height:1.2}.fc .front .py{font-size:18px}
+.fc .back .w2{font-size:30px;font-weight:700}.fc .back .py{font-size:17px}.fc .back .vi{font-size:20px;line-height:1.3}
+.fc .spk{background:#fffd;z-index:2}
+.q.hasimg{display:grid;gap:12px}.qimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.ask{font-weight:600;color:var(--soft)}.zbig{font-size:38px!important;font-weight:700}
+.opt .c .z{font-size:22px}
+.pr{background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+.pr img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.pr .pb{padding:14px 16px}
+.pr .ln{display:flex;gap:10px;margin-top:12px;align-items:flex-start}.pr .spk{position:static;flex:none}
+.pr .z{font-family:var(--zh);font-size:23px}.pr .v{margin-top:10px;color:var(--soft)}
+#pres{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+#pres button{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:800;color:var(--brand);font-size:clamp(14px,1.6vw,26px)}
+.ptop,.pbot{display:flex;gap:10px;padding:10px 16px;align-items:center}.ptop span{flex:1;font-weight:800;color:var(--soft);font-size:clamp(16px,1.8vw,28px)}.pbot{justify-content:center;flex-wrap:wrap}
+#pFlip{background:var(--brand)!important;color:#fff!important}
+#pBody{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:0 16px;cursor:pointer}
+.pimg{min-height:0;display:grid;place-items:center}
+.pimg img{max-width:100%;max-height:100%;border-radius:20px;object-fit:contain;min-height:0}
+.ptxt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#pZh{font-size:min(22vw,calc(84vw / var(--n,2)));font-weight:700;line-height:1.15}#pPy{font-size:8vw;line-height:1.2}
+.pmean{visibility:hidden;margin-top:8px;background:var(--brand-l);border-radius:18px;padding:8px 20px;color:var(--ink)}#pVi{font-size:6.4vw;font-weight:800;line-height:1.25}#pPos{font-size:14px;color:var(--brand);font-weight:700}
+#pres.open .pmean{visibility:visible}
+@media (min-width:900px){
+  .wrap,header .in,nav.tabs,.submitbar .in{max-width:1500px}
+  .wrap{padding-left:28px;padding-right:28px}
+  header h1{font-size:28px}.who{font-size:20px}.pytog{font-size:22px;padding:8px 18px}
+  nav.tabs button{font-size:24px;padding:10px 22px}
+  .start .big{font-size:84px}.start .py{font-size:36px}.start p{font-size:30px}.parts span{font-size:22px;padding:6px 18px}
+  .form{max-width:560px}.form label{font-size:22px}.form input{font-size:26px}.btn{font-size:24px;padding:14px 26px}.err{font-size:20px}
+  .sec h2{font-size:40px;margin-top:26px}.sec .sub,.hint{font-size:24px}
+  .chips button{font-size:24px;padding:8px 22px}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .fc .front{padding-bottom:16px}.fc .front .w{font-size:76px}.fc .front .py{font-size:40px}
+  .fc .back .w2{font-size:72px}.fc .back .py{font-size:38px}.fc .back .vi{font-size:44px}.fc .back .pos{font-size:22px}
+  .spk{width:56px;height:56px;font-size:27px}
+  .gp{padding:26px 32px}.gp h3{font-size:34px;gap:18px}.gp h3 .n{width:56px;height:56px;font-size:30px}.gp h3 .zh{font-size:34px!important;color:var(--brand)!important}
+  .gp .f{font-size:30px;padding:14px 20px}.ex{padding:16px 0;gap:18px}.ex .t .z{font-size:50px;line-height:1.35}.ex .py{font-size:32px}.ex .t .v{font-size:28px}
+  .pr{display:grid;grid-template-columns:42% 1fr}.pr img{height:100%}.pr .pb{padding:28px 32px;align-self:center}.pr .z{font-size:50px;line-height:1.3}.pr .py{font-size:32px}.pr .v{font-size:28px}
+  .part h3{font-size:36px}.part .pts{font-size:24px}
+  .q{padding:26px 30px;margin-bottom:22px}.q.hasimg{grid-template-columns:38% 1fr;gap:30px;align-items:center}
+  .q .no{min-width:54px;height:54px;font-size:28px}.q .head{gap:18px}.q .stem .z{font-size:46px;line-height:1.4}.zbig{font-size:84px!important}.q .stem .py{font-size:30px}.ask{font-size:30px}
+  .q .stem .z .b{min-width:110px}.opts{gap:16px;margin-top:20px}.opt{padding:16px 20px;gap:14px;font-size:30px}.opt .c .z{font-size:42px;line-height:1.3}.opt .py{font-size:28px}.opt .v{font-size:32px}
+  .explain{font-size:28px;margin-top:16px}.submitbar .prog{font-size:22px}.result{font-size:26px}.result td{font-size:26px}
+  #pBody{grid-template-columns:52% 1fr;grid-template-rows:minmax(0,1fr);gap:30px;padding:0 30px}
+  #pZh{font-size:min(17vw,30vh,calc(42vw / var(--n,2)))}#pPy{font-size:min(4.6vw,9vh)}#pVi{font-size:min(3.4vw,7vh)}#pPos{font-size:24px}
+}
+@media (max-width:520px){.fc .front .w{font-size:32px}.fc .back .vi{font-size:18px}.fc{height:auto}.parts span{font-size:14px}nav.tabs{padding-left:10px;padding-right:10px;gap:6px}nav.tabs button{font-size:13px;padding:8px 9px}}
+@media (prefers-reduced-motion:reduce){.fc .in{transition:none}}
+</style>
+</head>
+<body class="">
+<header>
+  <div class="in">
+    <h1>Bài 10 · <span class="zh">这儿的苹果真便宜！</span></h1>
+    <span class="who" id="who"></span>
+    <button class="pytog" id="pyTog" aria-pressed="true"><span class="sw"></span>Pinyin</button>
+  </div>
+  <nav class="tabs" id="tabs" hidden>
+    <button data-v="vocab">① Ôn từ vựng</button>
+    <button data-v="gram">② Mẫu câu hỏi giá</button>
+    <button data-v="quiz">③ Luyện tập</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- Màn hình bắt đầu -->
+  <section id="vStart" class="start">
+    <div class="big">这儿的苹果真便宜！</div><div class="py">Zhèr de píngguǒ zhēn piányi!</div>
+    <p>Bài 10 · Táo ở đây rẻ thật!</p>
+    <div class="parts"><span>23 từ vựng có ảnh</span><span>6 mẫu câu hỏi giá, mua bán</span><span>Luyện tập 40 câu</span></div>
+    <div class="form" style="text-align:center"><button class="btn" id="btnClass">Bắt đầu bài học →</button></div>
+    <div hidden><input id="inName"><input id="inClass"><div id="startErr"></div><button id="btnStart"></button></div>
+    <div class="banner" id="demoBanner" hidden>Đang mở ở chế độ xem thử: kết quả chưa gửi lên Google Sheet.</div>
+  </section>
+
+  <!-- Ôn từ vựng -->
+  <section id="vVocab" class="sec" hidden>
+    <h2>Ôn từ vựng</h2>
+    <p class="sub">Bấm vào thẻ để lật xem nghĩa. Bấm 🔊 để nghe phát âm.</p>
+    <div class="vbar"><div class="chips" id="groupChips"></div><button class="btn" id="btnPres">🖥 Chiếu từng từ</button></div>
+    <div class="cards" id="cards"></div>
+    
+  </section>
+
+  <!-- Ôn ngữ pháp -->
+  <section id="vGram" class="sec" hidden>
+    <h2>Mẫu câu hỏi giá, mua bán</h2>
+    <p class="sub">Bấm 🔊 để nghe câu mẫu.</p>
+    <div id="gramList"></div>
+    <h2>Luyện hỏi giá theo tranh</h2>
+    <p class="sub">Nhìn ảnh và nhãn giá, tự nói câu hỏi và câu trả lời, rồi bấm nút để kiểm tra.</p>
+    <div id="priceList"></div>
+  </section>
+
+  <!-- Bài kiểm tra -->
+  <section id="vQuiz" class="sec" hidden>
+    <h2>Luyện tập</h2>
+    <p class="sub" id="qSub">Chọn đáp án cho từng câu. Làm xong bấm <b>Nộp bài</b> ở cuối trang. Mỗi bạn chỉ cần nộp một lần.</p>
+    <div id="quiz"></div>
+    <div class="confirm" id="confirm">
+      <div id="confirmMsg"></div>
+      <div class="row"><button class="btn" id="btnConfirm">Nộp luôn</button><button class="btn ghost" id="btnCancel">Quay lại làm tiếp</button></div>
+    </div>
+    <div id="result"></div>
+  </section>
+</main>
+
+<div id="pres" hidden>
+  <div class="ptop"><span id="pNo"></span><button id="pPyTog">Bật/tắt pinyin</button><button id="pX" aria-label="Đóng">✕ Đóng</button></div>
+  <div id="pBody"><div class="pimg"><img id="pImg" alt=""></div><div class="ptxt"><div id="pZh" class="zh"></div><div id="pPy" class="py"></div><div class="pmean"><div id="pVi"></div><span id="pPos"></span></div></div></div>
+  <div class="pbot"><button id="pPrev">← Trước</button><button id="pSay" data-say="" aria-label="Nghe">🔊 Nghe</button><button id="pFlip">Lật nghĩa</button><button id="pNext">Sau →</button></div>
+</div>
+
+<div class="submitbar" id="submitbar" hidden>
+  <div class="in">
+    <div class="prog"><span id="progTxt">Đã làm 0/40 câu</span><div class="bar"><i id="progBar"></i></div></div>
+    <button class="btn" id="btnSubmit">Nộp bài</button>
+  </div>
+</div>
+
+<script>
+/* ===================== DỮ LIỆU BÀI HỌC ===================== */
+const BAI = "Bai10";
+const LABELS = ["P1 · Nhìn ảnh chọn từ", "P2 · Chọn nghĩa", "P3 · Điền từ", "P4 · Hỏi giá & tả tranh"];
+const GROUPS = [
+  {name: "Từ 1–7", words: [
+    ["杯子","bēizi","danh từ","cái cốc, cái ly","coc"],["售货员","shòuhuòyuán","danh từ","nhân viên bán hàng","nvbh"],["这边","zhèbiān","đại từ","bên này, phía này","bennay"],
+    ["钱","qián","danh từ","tiền","tien"],["这些","zhèxiē","đại từ","những … này","nay"],["块","kuài","lượng từ","đồng, tệ (dùng khi nói)","kuai"],["那些","nàxiē","đại từ","những … kia","kia"]]},
+  {name: "Từ 8–13", words: [
+    ["这儿","zhèr","đại từ","ở đây, chỗ này","day"],["水果","shuǐguǒ","danh từ","hoa quả, trái cây","qua"],["少","shǎo","tính từ","ít","it"],
+    ["斤","jīn","lượng từ","cân Trung Quốc (nửa ki-lô, 500 g)","can"],["苹果","píngguǒ","danh từ","quả táo","tao"],["便宜","piányi","tính từ","rẻ","re"]]},
+  {name: "Từ 14–18", words: [
+    ["商店","shāngdiàn","danh từ","cửa hàng","shop"],["衣服","yīfu","danh từ","quần áo","ao"],["件","jiàn","lượng từ","chiếc, cái (quần áo)","chiec"],
+    ["元","yuán","lượng từ","đồng, tệ (dùng khi viết)","yuan"],["怎么样","zěnmeyàng","đại từ","thế nào, ra sao","sao"]]},
+  {name: "Từ 19–23", words: [
+    ["贵","guì","tính từ","đắt","dat"],["穿","chuān","động từ","mặc","mac"],["女","nǚ","tính từ","nữ","nu"],["男","nán","tính từ","nam","nam"],["那儿","nàr","đại từ","ở đó, chỗ kia","do"]]}
+];
+const toW = ([zh, py, pos, vi, img]) => ({zh, py, pos, vi, img: img + ".jpg"});
+const VOCAB = GROUPS.flatMap(g => g.words.map(toW));
+const PY = Object.fromEntries(VOCAB.map(w => [w.zh, w.py]));
+Object.assign(PY, {"多少":"duōshao","本":"běn","家":"jiā","学习":"xuéxí","唱歌":"chàng gē","玩":"wán",
+  "多少 / 件":"duōshao / jiàn","杯子 / 块":"bēizi / kuài","块 / 杯子":"kuài / bēizi","这些 / 块":"zhèxiē / kuài","怎么样 / 多少":"zěnmeyàng / duōshao",
+  "真便宜":"zhēn piányi","很好看 / 便宜":"hěn hǎokàn / piányi","多少 / 块":"duōshao / kuài","件 / 斤":"jiàn / jīn","穿 / 那儿":"chuān / nàr",
+  "很贵 / 八百":"hěn guì / bābǎi","八百 / 很贵":"bābǎi / hěn guì","穿 / 男":"chuān / nán",
+  "这个杯子多少钱？":"Zhège bēizi duōshao qián?","这个杯子怎么样？":"Zhège bēizi zěnmeyàng?","这个杯子在哪儿？":"Zhège bēizi zài nǎr?","你买杯子吗？":"Nǐ mǎi bēizi ma?",
+  "五块钱一斤。":"Wǔ kuài qián yì jīn.","五斤一块钱。":"Wǔ jīn yí kuài qián.","五块钱一件。":"Wǔ kuài qián yí jiàn.","五十块钱一斤。":"Wǔshí kuài qián yì jīn.",
+  "九十块钱。":"Jiǔshí kuài qián.","十九块钱。":"Shíjiǔ kuài qián.","九块钱。":"Jiǔ kuài qián.","九百块钱。":"Jiǔbǎi kuài qián.",
+  "苹果多少钱一斤？":"Píngguǒ duōshao qián yì jīn?","苹果怎么样？":"Píngguǒ zěnmeyàng?","多少苹果一斤钱？":"Duōshao píngguǒ yì jīn qián?","苹果钱一斤多少？":"Píngguǒ qián yì jīn duōshao?",
+  "很好看。":"Hěn hǎokàn.","八十块。":"Bāshí kuài.","在商店。":"Zài shāngdiàn.","我买五个。":"Wǒ mǎi wǔ ge.",
+  "二十八块钱。":"Èrshíbā kuài qián.","八十二块钱。":"Bāshí'èr kuài qián.","二百八十块钱。":"Èrbǎi bāshí kuài qián.","十八块钱。":"Shíbā kuài qián."});
+
+/* Mẫu câu */
+const GRAMMAR = [
+  {t:"Hỏi giá: … bao nhiêu tiền?", zh:"……多少钱？", f:"Đồ vật + 多少钱？", hl:"多少钱", ex:[
+    ["请问，这个杯子多少钱？","Qǐngwèn, zhège bēizi duōshao qián?","Xin hỏi, cái cốc này bao nhiêu tiền?"],
+    ["这些水果多少钱？","Zhèxiē shuǐguǒ duōshao qián?","Chỗ hoa quả này bao nhiêu tiền?"],
+    ["那些杯子多少钱？","Nàxiē bēizi duōshao qián?","Những cái cốc kia bao nhiêu tiền?"]]},
+  {t:"Hỏi giá theo đơn vị: bao nhiêu tiền một cân / một cái?", zh:"……多少钱一斤 / 一个 / 一件？", f:"Đồ vật + 多少钱 + 一 + lượng từ？", hl:"多少钱一斤|多少钱一个|多少钱一件", ex:[
+    ["苹果多少钱一斤？","Píngguǒ duōshao qián yì jīn?","Táo bao nhiêu tiền một cân?"],
+    ["这些杯子多少钱一个？","Zhèxiē bēizi duōshao qián yí ge?","Những cái cốc này bao nhiêu tiền một cái?"],
+    ["衣服多少钱一件？","Yīfu duōshao qián yí jiàn?","Quần áo bao nhiêu tiền một chiếc?"]]},
+  {t:"Trả lời giá tiền", zh:"……块（钱）/ ……元", f:"Số + 块（钱）(khi nói) · Số + 元 (khi viết, trên nhãn giá)", hl:"块钱|块|元", ex:[
+    ["六十五块钱一个。","Liùshíwǔ kuài qián yí ge.","65 tệ một cái."],
+    ["苹果五块钱一斤。","Píngguǒ wǔ kuài qián yì jīn.","Táo 5 tệ một cân."],
+    ["这件衣服八百元。","Zhè jiàn yīfu bābǎi yuán.","Chiếc áo này 800 tệ."]]},
+  {t:"Nhận xét giá: rẻ / đắt", zh:"真 / 很 / 不 + 便宜 / 贵", f:"Đồ vật + 真 / 很 / 非常 / 不 + 便宜 / 贵", hl:"真便宜|很贵|不便宜", ex:[
+    ["这儿的苹果真便宜！","Zhèr de píngguǒ zhēn piányi!","Táo ở đây rẻ thật!"],
+    ["那件衣服很贵。","Nà jiàn yīfu hěn guì.","Chiếc áo kia rất đắt."],
+    ["这个杯子不便宜。","Zhège bēizi bù piányi.","Cái cốc này không rẻ."]]},
+  {t:"Hỏi ý kiến: … thế nào?", zh:"……怎么样？", f:"Người / đồ vật + 怎么样？", hl:"怎么样", ex:[
+    ["这件衣服怎么样？","Zhè jiàn yīfu zěnmeyàng?","Chiếc áo này thế nào?"],
+    ["这个电影怎么样？","Zhège diànyǐng zěnmeyàng?","Bộ phim này thế nào?"],
+    ["那儿的水果怎么样？","Nàr de shuǐguǒ zěnmeyàng?","Hoa quả ở đó thế nào?"]]},
+  {t:"Gần và xa: này / kia, đây / đó", zh:"这些 – 那些 · 这儿 – 那儿", f:"这 = gần người nói (这些, 这儿, 这边) · 那 = xa người nói (那些, 那儿)", hl:"这些|那些|这儿|那儿|这边", ex:[
+    ["这些苹果很好吃，你买一些吧。","Zhèxiē píngguǒ hěn hǎochī, nǐ mǎi yìxiē ba.","Những quả táo này rất ngon, bạn mua một ít đi."],
+    ["水果在这边。","Shuǐguǒ zài zhèbiān.","Hoa quả ở bên này."],
+    ["售货员在那儿。","Shòuhuòyuán zài nàr.","Nhân viên bán hàng ở đó."]]}
+];
+/* Luyện hỏi giá: nhìn ảnh, tự nói, bấm để xem câu hỏi rồi câu trả lời */
+const PRICE = [
+  ["taogia","苹果多少钱一斤？","Píngguǒ duōshao qián yì jīn?","五块钱一斤。","Wǔ kuài qián yì jīn.","Táo bao nhiêu tiền một cân? – 5 tệ một cân."],
+  ["lygia","这个杯子多少钱？","Zhège bēizi duōshao qián?","六十五块钱。","Liùshíwǔ kuài qián.","Cái cốc này bao nhiêu tiền? – 65 tệ."],
+  ["shirt2","这件衣服多少钱？","Zhè jiàn yīfu duōshao qián?","九十块钱。","Jiǔshí kuài qián.","Chiếc áo này bao nhiêu tiền? – 90 tệ."],
+  ["quagia","这些水果多少钱？","Zhèxiē shuǐguǒ duōshao qián?","四十块钱。","Sìshí kuài qián.","Chỗ hoa quả này bao nhiêu tiền? – 40 tệ."],
+  ["kiagia","那些杯子多少钱一个？","Nàxiē bēizi duōshao qián yí ge?","九十九块钱一个。","Jiǔshíjiǔ kuài qián yí ge.","Những cái cốc kia bao nhiêu tiền một cái? – 99 tệ một cái."],
+  ["sachgia","这本书多少钱？","Zhè běn shū duōshao qián?","二十八块钱。","Èrshíbā kuài qián.","Quyển sách này bao nhiêu tiền? – 28 tệ."]
+];
+
+/* P1 · Nhìn ảnh chọn từ: từ đúng → 3 từ nhiễu không trùng nội dung ảnh */
+const PIC = {"杯子":["苹果","衣服","商店"],"售货员":["水果","杯子","苹果"],"钱":["苹果","衣服","杯子"],"水果":["杯子","衣服","商店"],"少":["贵","穿","那儿"],"苹果":["衣服","钱","杯子"],
+  "便宜":["贵","男","那儿"],"商店":["水果","衣服","杯子"],"衣服":["杯子","水果","钱"],"贵":["便宜","少","男"],"穿":["钱","少","那儿"],"女":["男","钱","贵"],"男":["女","钱","贵"],"那儿":["便宜","水果","杯子"]};
+/* P3 · Điền từ: o[0] là đáp án đúng */
+const FILL = [
+  {s:"请问，这本书___钱？", py:"Qǐngwèn, zhè běn shū ___ qián?", o:["多少","怎么样","这些","块"], vi:"Xin hỏi, quyển sách này bao nhiêu tiền?"},
+  {s:"这个___不便宜，六十五___钱一个。", py:"Zhège ___ bù piányi, liùshíwǔ ___ qián yí ge.", o:["杯子 / 块","块 / 杯子","这些 / 块","怎么样 / 多少"], vi:"Cái cốc này không rẻ, 65 tệ một cái."},
+  {s:"售货员：___苹果很好吃，你买一些吧。\n王一雪：好的，我买五个。", py:"Shòuhuòyuán: ___ píngguǒ hěn hǎochī, nǐ mǎi yìxiē ba.\nWáng Yīxuě: Hǎo de, wǒ mǎi wǔ ge.", o:["这些","怎么样","多少","块"], vi:"Nhân viên: Những quả táo này rất ngon, bạn mua một ít đi. – Vâng, tôi mua 5 quả."},
+  {s:"安妮：这件衣服___？\n白家月：很好看。", py:"Ānnī: Zhè jiàn yīfu ___?\nBái Jiāyuè: Hěn hǎokàn.", o:["怎么样","多少","杯子","块"], vi:"Chiếc áo này thế nào? – Rất đẹp."},
+  {s:"苹果多少钱一___？", py:"Píngguǒ duōshao qián yì ___?", o:["斤","件","本","家"], vi:"Táo bao nhiêu tiền một cân?"},
+  {s:"我买一___衣服。", py:"Wǒ mǎi yí ___ yīfu.", o:["件","斤","块","本"], vi:"Tôi mua một chiếc áo."},
+  {s:"这儿的苹果真___，三块钱一斤。", py:"Zhèr de píngguǒ zhēn ___, sān kuài qián yì jīn.", o:["便宜","多少","这边","商店"], vi:"Táo ở đây rẻ thật, 3 tệ một cân."},
+  {s:"一个杯子八百块，太___了！", py:"Yí ge bēizi bābǎi kuài, tài ___ le!", o:["贵","便宜","少","男"], vi:"Một cái cốc 800 tệ, đắt quá!"},
+  {s:"我今天___这件衣服。", py:"Wǒ jīntiān ___ zhè jiàn yīfu.", o:["穿","学习","唱歌","玩"], vi:"Hôm nay tôi mặc chiếc áo này."},
+  {s:"她去___买衣服。", py:"Tā qù ___ mǎi yīfu.", o:["商店","苹果","杯子","售货员"], vi:"Cô ấy đến cửa hàng mua quần áo."}
+];
+/* P4 · Hỏi giá và tả tranh: o[0] là đáp án đúng */
+const SIT = [
+  {img:"taogia", s:"这儿的苹果___。", py:"Zhèr de píngguǒ ___.", o:["真便宜","多少","这些","那儿"], vi:"Táo ở đây rẻ thật."},
+  {img:"phim", s:"这个电影___？", py:"Zhège diànyǐng ___?", o:["怎么样","块","斤","那些"], vi:"Bộ phim này thế nào?"},
+  {img:"ly4", s:"那些杯子___，非常___。", py:"Nàxiē bēizi ___, fēicháng ___.", o:["很好看 / 便宜","多少 / 块","件 / 斤","穿 / 那儿"], vi:"Những cái cốc kia rất đẹp, vô cùng rẻ."},
+  {img:"aogia", s:"这件衣服___，一件___块。", py:"Zhè jiàn yīfu ___, yí jiàn ___ kuài.", o:["很贵 / 八百","八百 / 很贵","怎么样 / 多少","穿 / 男"], vi:"Chiếc áo này rất đắt, một chiếc 800 tệ."},
+  {img:"lygia", t:"Bạn muốn hỏi giá cái cốc này. Bạn nói:", o:["这个杯子多少钱？","这个杯子怎么样？","这个杯子在哪儿？","你买杯子吗？"], vi:"Cái cốc này bao nhiêu tiền?"},
+  {img:"tao", t:"Bạn muốn hỏi táo bao nhiêu tiền một cân. Bạn nói:", o:["苹果多少钱一斤？","苹果怎么样？","多少苹果一斤钱？","苹果钱一斤多少？"], vi:"Táo bao nhiêu tiền một cân?"},
+  {img:"taogia", s:"苹果多少钱一斤？", py:"Píngguǒ duōshao qián yì jīn?", o:["五块钱一斤。","五斤一块钱。","五块钱一件。","五十块钱一斤。"], vi:"5 tệ một cân."},
+  {img:"shirt2", s:"这件衣服多少钱？", py:"Zhè jiàn yīfu duōshao qián?", o:["九十块钱。","十九块钱。","九块钱。","九百块钱。"], vi:"90 tệ."},
+  {img:"sachgia", s:"这本书多少钱？", py:"Zhè běn shū duōshao qián?", o:["二十八块钱。","八十二块钱。","二百八十块钱。","十八块钱。"], vi:"28 tệ."},
+  {img:"chiec", s:"这件衣服怎么样？", py:"Zhè jiàn yīfu zěnmeyàng?", o:["很好看。","八十块。","在商店。","我买五个。"], vi:"Chiếc áo này thế nào? – Rất đẹp."}
+];
+
+/* ===================== TIỆN ÍCH ===================== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const blanks = s => esc(s).replace(/___/g, '<span class="b">&nbsp;</span>');
+const hlText = (s, h) => h ? esc(s).replace(new RegExp(h.split("|").sort((a, b) => b.length - a.length).join("|"), "g"), m => `<span class="hl">${m}</span>`) : esc(s);
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const IS_GAS = typeof google !== "undefined" && google.script && google.script.run;
+/* Link ứng dụng web Apps Script nhận kết quả khi trang chạy ngoài Google (GitHub Pages) */
+const EXEC_URL = "https://script.google.com/macros/s/AKfycbym1qbivFhhz9cwDNxS5IwM3sf3YVpTv4xQmVrAuZM8PHt7fjDeMDdfSW50vARhin5u/exec";
+const MODE = IS_GAS ? "gas" : (/\.github\.io$|\.netlify\.app$/.test(location.hostname) || /[?&]online=1/.test(location.search) ? "post" : "demo");
+
+/* Đọc tiếng Trung bằng giọng của máy */
+let voices = [];
+if ("speechSynthesis" in window) { voices = speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => voices = speechSynthesis.getVoices(); }
+function speak(t) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t.replace(/___/g, "").replace(/……/g, "，"));
+  u.lang = "zh-CN"; u.rate = 0.8;
+  const v = voices.find(v => /zh[-_]CN/i.test(v.lang) && /Xiaoxiao|Natural|Online/i.test(v.name)) || voices.find(v => /zh[-_]CN/i.test(v.lang));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) { e.stopPropagation(); speak(b.dataset.say); } }, true);
+
+/* Ẩn / hiện pinyin */
+function setPy(on) { document.body.classList.toggle("no-py", !on); $("#pyTog").setAttribute("aria-pressed", on); store.set("py", on ? "1" : "0"); }
+$("#pyTog").onclick = () => setPy(document.body.classList.contains("no-py"));
+setPy(store.get("py") !== "0");
+
+/* ===================== MÀN HÌNH BẮT ĐẦU ===================== */
+let student = null, startedAt = null, CLASSMODE = false;
+$("#btnClass").onclick = () => { CLASSMODE = true; $("#vStart").hidden = true; $("#tabs").hidden = false; $("#qSub").innerHTML = "Bấm đáp án là biết đúng/sai ngay. <button class='btn ghost' onclick='renderQuiz();scrollTo(0,0)'>Làm lại</button>"; show("vocab"); };
+$("#inName").value = store.get("name") || "";
+$("#inClass").value = store.get("class") || "";
+
+$("#btnStart").onclick = () => {
+  const name = $("#inName").value.trim().replace(/\s+/g, " "), lop = $("#inClass").value.trim();
+  if (name.length < 2) { $("#startErr").textContent = "Vui lòng nhập họ và tên trước khi làm bài."; $("#inName").focus(); return; }
+  store.set("name", name); store.set("class", lop);
+  student = { name, lop }; startedAt = Date.now();
+  $("#who").textContent = name + (lop ? " · " + lop : "");
+  $("#vStart").hidden = true; $("#tabs").hidden = false;
+  show("vocab");
+};
+$("#inName").addEventListener("keydown", e => { if (e.key === "Enter") $("#inClass").focus(); });
+$("#inClass").addEventListener("keydown", e => { if (e.key === "Enter") $("#btnStart").click(); });
+
+function show(v) {
+  $("#vVocab").hidden = v !== "vocab"; $("#vGram").hidden = v !== "gram"; $("#vQuiz").hidden = v !== "quiz";
+  $("#submitbar").hidden = v !== "quiz" || submitted || CLASSMODE;
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  scrollTo({ top: 0 });
+}
+$$("#tabs button").forEach(b => b.onclick = () => show(b.dataset.v));
+
+/* ===================== ÔN TỪ VỰNG ===================== */
+let curList = VOCAB;
+function renderCards(gi) {
+  $$("#groupChips button").forEach((b, i) => b.classList.toggle("on", gi < 0 ? i === GROUPS.length : i === gi));
+  const list = curList = gi < 0 ? VOCAB : GROUPS[gi].words.map(toW);
+  $("#cards").innerHTML = list.map(w => `<div class="fc" tabindex="0" role="button" aria-label="${esc(w.zh)}"><div class="in">
+    <div class="face front"><button class="spk" data-say="${esc(w.zh)}" aria-label="Nghe">🔊</button><img src="${w.img}" alt=""><div class="w">${esc(w.zh)}</div><div class="py">${esc(w.py)}</div></div>
+    <div class="face back"><div class="w2">${esc(w.zh)}</div><div class="py">${esc(w.py)}</div><div class="vi">${esc(w.vi)}</div><span class="pos">${esc(w.pos)}</span></div></div></div>`).join("");
+  $$("#cards .fc").forEach(c => { const f = () => c.classList.toggle("flip"); c.onclick = f; c.onkeydown = e => { if (e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); f(); } }; });
+}
+/* Chiếu từng từ toàn màn hình */
+let pi = 0, pList = [];
+function pShow() { const w = pList[pi]; $("#pres").classList.remove("open"); $("#pImg").src = w.img; $("#pZh").textContent = w.zh; $("#pZh").style.setProperty("--n", Math.max(2, w.zh.length)); $("#pPy").textContent = w.py; $("#pVi").textContent = w.vi; $("#pPos").textContent = w.pos; $("#pSay").dataset.say = w.zh; $("#pNo").textContent = `${pi + 1} / ${pList.length}`; }
+function pGo(d) { pi = (pi + d + pList.length) % pList.length; pShow(); }
+function pOpen() { pList = curList; pi = 0; pShow(); $("#pres").hidden = false; document.body.style.overflow = "hidden"; const el = document.documentElement; if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
+function pClose() { $("#pres").hidden = true; document.body.style.overflow = ""; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+$("#btnPres").onclick = pOpen; $("#pX").onclick = pClose; $("#pPrev").onclick = () => pGo(-1); $("#pNext").onclick = () => pGo(1);
+const pFlip = () => $("#pres").classList.toggle("open");
+$("#pBody").onclick = pFlip; $("#pFlip").onclick = pFlip;
+$("#pPyTog").onclick = () => $("#pyTog").click();
+document.addEventListener("keydown", e => {
+  if ($("#pres").hidden) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); pGo(1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); pGo(-1); }
+  else if (e.key === " " || e.key === "Enter") { e.preventDefault(); pFlip(); }
+  else if (e.key === "Escape") pClose();
+});
+$("#groupChips").innerHTML = GROUPS.map(g => `<button>${esc(g.name)}</button>`).join("") + `<button>Tất cả ${VOCAB.length} từ</button>`;
+$$("#groupChips button").forEach((b, i) => b.onclick = () => renderCards(i < GROUPS.length ? i : -1));
+renderCards(0);
+
+/* ===================== ÔN NGỮ PHÁP ===================== */
+$("#gramList").innerHTML = GRAMMAR.map((g, i) => `<div class="gp"><h3><span class="n">${i + 1}</span><span>${esc(g.t)}<br><span class="zh" style="font-size:15px;color:var(--soft)">${esc(g.zh)}</span></span></h3>
+  <div class="f">${esc(g.f)}</div>
+  ${g.ex.map(([z, p, v]) => `<div class="ex"><button class="spk" data-say="${esc(z)}" aria-label="Nghe">🔊</button><div class="t"><div class="z">${hlText(z, g.hl)}</div><div class="py">${esc(p)}</div><div class="v">${esc(v)}</div></div></div>`).join("")}</div>`).join("");
+
+$("#priceList").innerHTML = PRICE.map(([im, q, qp, r, rp, vi]) => `<div class="pr" data-st="0"><img src="${im}.jpg" alt="" loading="lazy"><div class="pb">
+  <button class="btn ghost prbtn">Xem câu hỏi</button>
+  <div class="ln pq" hidden><button class="spk" data-say="${esc(q)}" aria-label="Nghe">🔊</button><div><div class="z">A：${esc(q)}</div><div class="py">${esc(qp)}</div></div></div>
+  <div class="ln pa" hidden><button class="spk" data-say="${esc(r)}" aria-label="Nghe">🔊</button><div><div class="z">B：${esc(r)}</div><div class="py">${esc(rp)}</div></div></div>
+  <div class="v" hidden>${esc(vi)}</div></div></div>`).join("");
+$$(".pr").forEach(p => p.querySelector(".prbtn").onclick = () => {
+  const st = p.dataset.st = (+p.dataset.st + 1) % 3;
+  p.querySelector(".pq").hidden = st < 1; p.querySelector(".pa").hidden = p.querySelector(".v").hidden = st < 2;
+  p.querySelector(".prbtn").textContent = ["Xem câu hỏi", "Xem câu trả lời", "Che lại"][st];
+});
+
+/* ===================== BÀI KIỂM TRA ===================== */
+let QUESTIONS = [], submitted = false;
+function buildQuiz() {
+  const qs = [], Z = a => shuffle(a).map(v => ({ v, zh: 1, py: PY[v] }));
+  shuffle(Object.keys(PIC)).slice(0, 10).forEach(z => { const w = VOCAB.find(x => x.zh === z); qs.push({ part: 1, img: w.img, t: "Ảnh này là từ nào?", opts: Z([z, ...PIC[z]]), ans: z, label: "(ảnh) " + z, explain: `${z} (${w.py}) = ${w.vi}` }); });
+  const clash = { "块": "元", "元": "块" };
+  shuffle(VOCAB).slice(0, 10).forEach(w => qs.push({ part: 2, zh: w.zh, py: w.py, big: 1, say: 1, t: "Từ này có nghĩa là gì?", opts: shuffle([w.vi, ...shuffle(VOCAB.filter(x => x.zh !== w.zh && x.zh !== clash[w.zh])).slice(0, 3).map(x => x.vi)]).map(v => ({ v })), ans: w.vi, label: w.zh, explain: `${w.zh} (${w.py}) = ${w.vi}` }));
+  FILL.forEach(f => qs.push({ part: 3, zh: f.s, py: f.py, say: 1, opts: Z(f.o), ans: f.o[0], label: f.s.replace(/\n/g, " "), explain: f.vi }));
+  SIT.forEach(f => qs.push({ part: 4, img: f.img + ".jpg", zh: f.s, py: f.py, t: f.t, say: !!f.s, opts: Z(f.o), ans: f.o[0], label: f.s || f.o[0], explain: f.vi }));
+  return qs;
+}
+const PARTS = { 1: "Phần 1 · Nhìn ảnh, chọn từ đúng", 2: "Phần 2 · Chọn nghĩa của từ", 3: "Phần 3 · Chọn từ điền vào chỗ trống", 4: "Phần 4 · Hỏi giá và tả tranh" };
+const nl = t => t.replace(/\n/g, "<br>");
+function renderQuiz() {
+  QUESTIONS = buildQuiz();
+  let html = "", last = 0;
+  QUESTIONS.forEach((q, i) => {
+    if (q.part !== last) { last = q.part; html += `<div class="part"><h3>${PARTS[q.part]}</h3><span class="pts">${QUESTIONS.filter(x => x.part === q.part).length} câu</span></div>`; }
+    const stem = (q.zh ? `<div class="z${q.big ? " zbig" : ""}">${nl(blanks(q.zh))}</div><div class="py">${nl(blanks(q.py))}</div>` : "") + (q.t ? `<div class="ask">${esc(q.t)}</div>` : "");
+    const opts = q.opts.map((o, k) => `<button class="opt" data-q="${i}" data-o="${esc(o.v)}"><span class="k">${"ABCD"[k]}.</span><span class="c">${o.zh ? `<span class="z">${esc(o.v)}</span>` : `<span class="v">${esc(o.v)}</span>`}${o.py ? `<br><span class="py">${esc(o.py)}</span>` : ""}</span></button>`).join("");
+    html += `<div class="q${q.img ? " hasimg" : ""}" id="q${i}">${q.img ? `<img class="qimg" src="${q.img}" alt="" loading="lazy">` : ""}<div class="qb"><div class="head"><span class="no">${i + 1}</span><div class="stem">${stem}</div>${q.say ? `<button class="spk" data-say="${esc(q.zh.replace(/\n/g, "，"))}" aria-label="Nghe">🔊</button>` : ""}</div>
+      <div class="opts">${opts}</div><div class="explain" hidden></div></div></div>`;
+  });
+  $("#quiz").innerHTML = html;
+  $$("#quiz .opt").forEach(b => b.onclick = () => {
+    const q = QUESTIONS[b.dataset.q];
+    if (submitted || (CLASSMODE && q.pick === q.ans)) return;
+    q.pick = b.dataset.o;
+    if (CLASSMODE) { // chiếu trên lớp: báo đúng/sai ngay, chọn sai được chọn lại
+      const ok = q.pick === q.ans, box = $("#q" + b.dataset.q);
+      b.classList.add(ok ? "right" : "wrong");
+      if (ok) { box.classList.add("ok"); const ex = box.querySelector(".explain"); ex.hidden = false; ex.textContent = "✅ " + q.explain; }
+      return;
+    }
+    b.parentElement.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b));
+    $("#confirm").classList.remove("show");
+    updateProg();
+  });
+  updateProg();
+}
+function updateProg() {
+  const done = QUESTIONS.filter(q => q.pick != null).length;
+  $("#progTxt").textContent = `Đã làm ${done}/${QUESTIONS.length} câu`;
+  $("#progBar").style.width = (done / QUESTIONS.length * 100) + "%";
+}
+renderQuiz();
+
+$("#btnSubmit").onclick = () => {
+  const left = QUESTIONS.filter(q => q.pick == null).length;
+  if (left > 0) {
+    $("#confirmMsg").innerHTML = `Bạn còn <b>${left} câu</b> chưa làm. Câu bỏ trống sẽ không có điểm.`;
+    $("#confirm").classList.add("show"); $("#confirm").scrollIntoView({ behavior: "smooth", block: "center" });
+    const first = QUESTIONS.findIndex(q => q.pick == null);
+    $("#btnCancel").onclick = () => { $("#confirm").classList.remove("show"); $("#q" + first).scrollIntoView({ behavior: "smooth", block: "center" }); };
+    return;
+  }
+  doSubmit();
+};
+$("#btnConfirm").onclick = () => doSubmit();
+
+let lastPayload = null;
+function doSubmit() {
+  if (submitted) return;
+  submitted = true;
+  $("#confirm").classList.remove("show"); $("#submitbar").hidden = true;
+  const score = { 1: 0, 2: 0, 3: 0, 4: 0 }, max = { 1: 0, 2: 0, 3: 0, 4: 0 }, wrongs = [];
+  QUESTIONS.forEach((q, i) => {
+    max[q.part]++;
+    const ok = q.pick === q.ans; if (ok) score[q.part]++;
+    else wrongs.push(`Câu ${i + 1}: ${q.label}${q.pick ? " (chọn " + q.pick + ")" : " (bỏ trống)"}`);
+    const box = $("#q" + i); box.classList.add(ok ? "ok" : "bad");
+    box.querySelector(".opts").classList.add("locked");
+    box.querySelectorAll(".opt").forEach(b => { if (b.dataset.o === q.ans) b.classList.add("right"); else if (b.dataset.o === q.pick) b.classList.add("wrong"); });
+    const ex = box.querySelector(".explain"); ex.hidden = false;
+    ex.innerHTML = (ok ? "✅ Đúng. " : `❌ Đáp án đúng: <b class="zh">${esc(q.ans)}</b>. `) + esc(q.explain);
+  });
+  const total = Object.values(score).reduce((a, b) => a + b, 0), totalMax = QUESTIONS.length;
+  const diem10 = Math.round(total / totalMax * 100) / 10;
+  const minutes = Math.max(1, Math.round((Date.now() - startedAt) / 60000));
+  lastPayload = { bai: BAI, labels: LABELS, name: student.name, lop: student.lop, p1: score[1], p2: score[2], p3: score[3], p4: score[4], total, max: totalMax, diem10, minutes, wrong: wrongs.join("\n") };
+  $("#result").innerHTML = `<div class="result"><div>Kết quả của <b>${esc(student.name)}</b></div>
+    <div class="score">${diem10.toFixed(1)}<span style="font-size:22px;color:var(--soft)"> / 10</span></div>
+    <div style="color:var(--soft)">Đúng ${total}/${totalMax} câu · làm trong ${minutes} phút</div>
+    <table>${[1, 2, 3, 4].map(p => `<tr><td>${LABELS[p - 1]}</td><td>${score[p]}/${max[p]}</td></tr>`).join("")}</table>
+    <div class="save wait" id="saveMsg">Đang gửi kết quả cho thầy cô…</div>
+    <button class="btn ghost" id="btnRetry" hidden style="margin-top:10px">Gửi lại kết quả</button>
+    <p class="hint">Kéo lên để xem lại từng câu: câu đúng viền xanh, câu sai viền đỏ kèm đáp án.</p></div>`;
+  $("#btnRetry").onclick = sendResult;
+  $("#result").scrollIntoView({ behavior: "smooth" });
+  sendResult();
+}
+function sendResult() {
+  const msg = $("#saveMsg"), retry = $("#btnRetry");
+  msg.className = "save wait"; msg.textContent = "Đang gửi kết quả cho thầy cô…"; retry.hidden = true;
+  const ok = () => { msg.className = "save ok"; msg.textContent = "✓ Đã gửi kết quả cho thầy cô."; };
+  const fail = err => { msg.className = "save fail"; msg.textContent = "Chưa gửi được kết quả (" + (err && err.message ? err.message : "lỗi mạng") + "). Bấm “Gửi lại kết quả”."; retry.hidden = false; };
+  if (MODE === "gas") google.script.run.withSuccessHandler(ok).withFailureHandler(fail).saveResult(lastPayload);
+  else if (MODE === "post") {
+    // text/plain để trình duyệt gửi thẳng, không cần bước kiểm tra CORS
+    fetch(EXEC_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(lastPayload) })
+      .then(r => r.json())
+      .then(j => j && j.ok ? ok() : fail({ message: (j && j.error) || "máy chủ không nhận" }))
+      .catch(fail);
+  }
+  else setTimeout(() => { console.log("[Chế độ thử] Kết quả sẽ gửi:", lastPayload); msg.className = "save ok"; msg.textContent = "✓ (Chế độ thử) Kết quả hợp lệ, chưa gửi lên Google Sheet."; }, 600);
+}
+</script>
+</body>
+</html>
