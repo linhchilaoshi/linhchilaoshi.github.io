@@ -171,7 +171,7 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ptxt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #pZh{font-size:min(22vw,calc(84vw / var(--n,2)));font-weight:700;line-height:1.15}#pPy{font-size:8vw;line-height:1.2}
 .pmean{visibility:hidden;margin-top:8px;background:var(--brand-l);border-radius:18px;padding:8px 20px;color:var(--ink)}#pVi{font-size:6.4vw;font-weight:800;line-height:1.25}#pPos{font-size:14px;color:var(--brand);font-weight:700}
-#pres.open .pmean{visibility:visible}
+#pPy{visibility:hidden}#pres.open .pmean,#pres.open #pPy{visibility:visible}
 @media (min-width:900px){
   .wrap,header .in,nav.tabs,.submitbar .in{max-width:1500px}
   .wrap{padding-left:28px;padding-right:28px}
@@ -209,7 +209,7 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   </div>
   <nav class="tabs" id="tabs" hidden>
     <button data-v="vocab">① Ôn từ vựng</button>
-    <button data-v="gram">② Mẫu câu hỏi giá</button>
+    <button data-v="gram">② 3 cách hỏi giá</button>
     <button data-v="quiz">③ Luyện tập</button>
   </nav>
 </header>
@@ -219,7 +219,7 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   <section id="vStart" class="start">
     <div class="big">这儿的苹果真便宜！</div><div class="py">Zhèr de píngguǒ zhēn piányi!</div>
     <p>Bài 10 · Táo ở đây rẻ thật!</p>
-    <div class="parts"><span>23 từ vựng có ảnh</span><span>6 mẫu câu hỏi giá, mua bán</span><span>Luyện tập 40 câu</span></div>
+    <div class="parts"><span>23 từ vựng có ảnh</span><span>3 cách hỏi giá</span><span>Luyện tập 40 câu</span></div>
     <div class="form" style="text-align:center"><button class="btn" id="btnClass">Bắt đầu bài học →</button></div>
     <div hidden><input id="inName"><input id="inClass"><div id="startErr"></div><button id="btnStart"></button></div>
     <div class="banner" id="demoBanner" hidden>Đang mở ở chế độ xem thử: kết quả chưa gửi lên Google Sheet.</div>
@@ -236,7 +236,7 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
   <!-- Ôn ngữ pháp -->
   <section id="vGram" class="sec" hidden>
-    <h2>Mẫu câu hỏi giá, mua bán</h2>
+    <h2>3 cách hỏi giá</h2>
     <p class="sub">Bấm 🔊 để nghe câu mẫu.</p>
     <div id="gramList"></div>
     <h2>Luyện hỏi giá theo tranh</h2>
@@ -260,7 +260,7 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 <div id="pres" hidden>
   <div class="ptop"><span id="pNo"></span><button id="pPyTog">Bật/tắt pinyin</button><button id="pX" aria-label="Đóng">✕ Đóng</button></div>
   <div id="pBody"><div class="pimg"><img id="pImg" alt=""></div><div class="ptxt"><div id="pZh" class="zh"></div><div id="pPy" class="py"></div><div class="pmean"><div id="pVi"></div><span id="pPos"></span></div></div></div>
-  <div class="pbot"><button id="pPrev">← Trước</button><button id="pSay" data-say="" aria-label="Nghe">🔊 Nghe</button><button id="pFlip">Lật nghĩa</button><button id="pNext">Sau →</button></div>
+  <div class="pbot"><button id="pPrev">← Trước</button><button id="pSay" data-say="" aria-label="Nghe">🔊 Nghe</button><button id="pFlip">Lật thẻ</button><button id="pNext">Sau →</button></div>
 </div>
 
 <div class="submitbar" id="submitbar" hidden>
@@ -303,30 +303,18 @@ Object.assign(PY, {"多少":"duōshao","本":"běn","家":"jiā","学习":"xuéx
 
 /* Mẫu câu */
 const GRAMMAR = [
-  {t:"Hỏi giá: … bao nhiêu tiền?", zh:"……多少钱？", f:"Đồ vật + 多少钱？", hl:"多少钱", ex:[
-    ["请问，这个杯子多少钱？","Qǐngwèn, zhège bēizi duōshao qián?","Xin hỏi, cái cốc này bao nhiêu tiền?"],
-    ["这些水果多少钱？","Zhèxiē shuǐguǒ duōshao qián?","Chỗ hoa quả này bao nhiêu tiền?"],
-    ["那些杯子多少钱？","Nàxiē bēizi duōshao qián?","Những cái cốc kia bao nhiêu tiền?"]]},
-  {t:"Hỏi giá theo đơn vị: bao nhiêu tiền một cân / một cái?", zh:"……多少钱一斤 / 一个 / 一件？", f:"Đồ vật + 多少钱 + 一 + lượng từ？", hl:"多少钱一斤|多少钱一个|多少钱一件", ex:[
+  {t:"Cách 1 · Hỏi giá một món đồ", zh:"这件衣服多少钱？", f:"N + 多少钱？", hl:"多少钱", ex:[
+    ["这件衣服多少钱？","Zhè jiàn yīfu duōshao qián?","Chiếc áo này bao nhiêu tiền?"],
+    ["这个杯子多少钱？","Zhège bēizi duōshao qián?","Cái cốc này bao nhiêu tiền?"],
+    ["这些水果多少钱？","Zhèxiē shuǐguǒ duōshao qián?","Chỗ hoa quả này bao nhiêu tiền?"]]},
+  {t:"Cách 2 · Hỏi giá theo đơn vị (một cân, một cái, một chiếc)", zh:"苹果多少钱一斤？", f:"N + 多少钱 + 一 + lượng từ？", hl:"多少钱一斤|多少钱一个|多少钱一件", ex:[
     ["苹果多少钱一斤？","Píngguǒ duōshao qián yì jīn?","Táo bao nhiêu tiền một cân?"],
-    ["这些杯子多少钱一个？","Zhèxiē bēizi duōshao qián yí ge?","Những cái cốc này bao nhiêu tiền một cái?"],
+    ["杯子多少钱一个？","Bēizi duōshao qián yí ge?","Cốc bao nhiêu tiền một cái?"],
     ["衣服多少钱一件？","Yīfu duōshao qián yí jiàn?","Quần áo bao nhiêu tiền một chiếc?"]]},
-  {t:"Trả lời giá tiền", zh:"……块（钱）/ ……元", f:"Số + 块（钱）(khi nói) · Số + 元 (khi viết, trên nhãn giá)", hl:"块钱|块|元", ex:[
-    ["六十五块钱一个。","Liùshíwǔ kuài qián yí ge.","65 tệ một cái."],
-    ["苹果五块钱一斤。","Píngguǒ wǔ kuài qián yì jīn.","Táo 5 tệ một cân."],
-    ["这件衣服八百元。","Zhè jiàn yīfu bābǎi yuán.","Chiếc áo này 800 tệ."]]},
-  {t:"Nhận xét giá: rẻ / đắt", zh:"真 / 很 / 不 + 便宜 / 贵", f:"Đồ vật + 真 / 很 / 非常 / 不 + 便宜 / 贵", hl:"真便宜|很贵|不便宜", ex:[
-    ["这儿的苹果真便宜！","Zhèr de píngguǒ zhēn piányi!","Táo ở đây rẻ thật!"],
-    ["那件衣服很贵。","Nà jiàn yīfu hěn guì.","Chiếc áo kia rất đắt."],
-    ["这个杯子不便宜。","Zhège bēizi bù piányi.","Cái cốc này không rẻ."]]},
-  {t:"Hỏi ý kiến: … thế nào?", zh:"……怎么样？", f:"Người / đồ vật + 怎么样？", hl:"怎么样", ex:[
-    ["这件衣服怎么样？","Zhè jiàn yīfu zěnmeyàng?","Chiếc áo này thế nào?"],
-    ["这个电影怎么样？","Zhège diànyǐng zěnmeyàng?","Bộ phim này thế nào?"],
-    ["那儿的水果怎么样？","Nàr de shuǐguǒ zěnmeyàng?","Hoa quả ở đó thế nào?"]]},
-  {t:"Gần và xa: này / kia, đây / đó", zh:"这些 – 那些 · 这儿 – 那儿", f:"这 = gần người nói (这些, 这儿, 这边) · 那 = xa người nói (那些, 那儿)", hl:"这些|那些|这儿|那儿|这边", ex:[
-    ["这些苹果很好吃，你买一些吧。","Zhèxiē píngguǒ hěn hǎochī, nǐ mǎi yìxiē ba.","Những quả táo này rất ngon, bạn mua một ít đi."],
-    ["水果在这边。","Shuǐguǒ zài zhèbiān.","Hoa quả ở bên này."],
-    ["售货员在那儿。","Shòuhuòyuán zài nàr.","Nhân viên bán hàng ở đó."]]}
+  {t:"Cách 3 · Hỏi “bán thế nào?”", zh:"苹果怎么卖？", f:"N + 怎么卖？", hl:"怎么卖", ex:[
+    ["苹果怎么卖？","Píngguǒ zěnme mài?","Táo bán thế nào?"],
+    ["这些杯子怎么卖？","Zhèxiē bēizi zěnme mài?","Những cái cốc này bán thế nào?"],
+    ["那些水果怎么卖？","Nàxiē shuǐguǒ zěnme mài?","Chỗ hoa quả kia bán thế nào?"]]}
 ];
 /* Luyện hỏi giá: nhìn ảnh, tự nói, bấm để xem câu hỏi rồi câu trả lời */
 const PRICE = [
@@ -334,7 +322,7 @@ const PRICE = [
   ["lygia","这个杯子多少钱？","Zhège bēizi duōshao qián?","六十五块钱。","Liùshíwǔ kuài qián.","Cái cốc này bao nhiêu tiền? – 65 tệ."],
   ["shirt2","这件衣服多少钱？","Zhè jiàn yīfu duōshao qián?","九十块钱。","Jiǔshí kuài qián.","Chiếc áo này bao nhiêu tiền? – 90 tệ."],
   ["quagia","这些水果多少钱？","Zhèxiē shuǐguǒ duōshao qián?","四十块钱。","Sìshí kuài qián.","Chỗ hoa quả này bao nhiêu tiền? – 40 tệ."],
-  ["kiagia","那些杯子多少钱一个？","Nàxiē bēizi duōshao qián yí ge?","九十九块钱一个。","Jiǔshíjiǔ kuài qián yí ge.","Những cái cốc kia bao nhiêu tiền một cái? – 99 tệ một cái."],
+  ["kiagia","那些杯子怎么卖？","Nàxiē bēizi zěnme mài?","九十九块钱一个。","Jiǔshíjiǔ kuài qián yí ge.","Những cái cốc kia bán thế nào? – 99 tệ một cái."],
   ["sachgia","这本书多少钱？","Zhè běn shū duōshao qián?","二十八块钱。","Èrshíbā kuài qián.","Quyển sách này bao nhiêu tiền? – 28 tệ."]
 ];
 
@@ -362,7 +350,7 @@ const SIT = [
   {img:"aogia", s:"这件衣服___，一件___块。", py:"Zhè jiàn yīfu ___, yí jiàn ___ kuài.", o:["很贵 / 八百","八百 / 很贵","怎么样 / 多少","穿 / 男"], vi:"Chiếc áo này rất đắt, một chiếc 800 tệ."},
   {img:"lygia", t:"Bạn muốn hỏi giá cái cốc này. Bạn nói:", o:["这个杯子多少钱？","这个杯子怎么样？","这个杯子在哪儿？","你买杯子吗？"], vi:"Cái cốc này bao nhiêu tiền?"},
   {img:"tao", t:"Bạn muốn hỏi táo bao nhiêu tiền một cân. Bạn nói:", o:["苹果多少钱一斤？","苹果怎么样？","多少苹果一斤钱？","苹果钱一斤多少？"], vi:"Táo bao nhiêu tiền một cân?"},
-  {img:"taogia", s:"苹果多少钱一斤？", py:"Píngguǒ duōshao qián yì jīn?", o:["五块钱一斤。","五斤一块钱。","五块钱一件。","五十块钱一斤。"], vi:"5 tệ một cân."},
+  {img:"taogia", s:"苹果怎么卖？", py:"Píngguǒ zěnme mài?", o:["五块钱一斤。","五斤一块钱。","五块钱一件。","五十块钱一斤。"], vi:"Táo bán thế nào? – 5 tệ một cân."},
   {img:"shirt2", s:"这件衣服多少钱？", py:"Zhè jiàn yīfu duōshao qián?", o:["九十块钱。","十九块钱。","九块钱。","九百块钱。"], vi:"90 tệ."},
   {img:"sachgia", s:"这本书多少钱？", py:"Zhè běn shū duōshao qián?", o:["二十八块钱。","八十二块钱。","二百八十块钱。","十八块钱。"], vi:"28 tệ."},
   {img:"chiec", s:"这件衣服怎么样？", py:"Zhè jiàn yīfu zěnmeyàng?", o:["很好看。","八十块。","在商店。","我买五个。"], vi:"Chiếc áo này thế nào? – Rất đẹp."}
@@ -431,7 +419,7 @@ function renderCards(gi) {
   $$("#groupChips button").forEach((b, i) => b.classList.toggle("on", gi < 0 ? i === GROUPS.length : i === gi));
   const list = curList = gi < 0 ? VOCAB : GROUPS[gi].words.map(toW);
   $("#cards").innerHTML = list.map(w => `<div class="fc" tabindex="0" role="button" aria-label="${esc(w.zh)}"><div class="in">
-    <div class="face front"><button class="spk" data-say="${esc(w.zh)}" aria-label="Nghe">🔊</button><img src="${w.img}" alt=""><div class="w">${esc(w.zh)}</div><div class="py">${esc(w.py)}</div></div>
+    <div class="face front"><button class="spk" data-say="${esc(w.zh)}" aria-label="Nghe">🔊</button><img src="${w.img}" alt=""><div class="w">${esc(w.zh)}</div></div>
     <div class="face back"><div class="w2">${esc(w.zh)}</div><div class="py">${esc(w.py)}</div><div class="vi">${esc(w.vi)}</div><span class="pos">${esc(w.pos)}</span></div></div></div>`).join("");
   $$("#cards .fc").forEach(c => { const f = () => c.classList.toggle("flip"); c.onclick = f; c.onkeydown = e => { if (e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); f(); } }; });
 }
