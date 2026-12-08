@@ -404,10 +404,21 @@ document.addEventListener("click", e => {
   const a = $("#aud"), rg = b.dataset.aud.split(",").map(Number); let ri = 0; const st = rg[0];
   $$(".aud.on").forEach(x => { x.classList.remove("on"); x.textContent = "▶ Nghe"; });
   if (audStop === b) { a.pause(); audStop = null; return; }
-  audStop = b; b.classList.add("on"); b.textContent = "⏸ Đang phát…";
-  const go = () => { a.currentTime = st; a.play().catch(() => {}); };
-  if (a.readyState < 1) { a.preload = "auto"; a.addEventListener("loadedmetadata", go, { once: true }); a.load(); } else go();
-  a.ontimeupdate = () => { if (a.currentTime >= rg[ri * 2 + 1] && rg[ri * 2 + 2] != null) { ri++; a.currentTime = rg[ri * 2]; return; } if (a.currentTime >= rg[ri * 2 + 1]) { a.pause(); b.classList.remove("on"); b.textContent = "▶ Nghe lại"; audStop = null; } };
+  audStop = b; b.classList.add("on"); b.textContent = "⏳ Đang tải…";
+  a.ontimeupdate = null; a.preload = "auto";
+  const seek = () => { try { a.currentTime = st; } catch (_) {} };
+  if (a.readyState >= 1) seek(); else a.addEventListener("loadedmetadata", seek, { once: true });
+  a.onplaying = () => { if (audStop === b) b.textContent = "⏸ Đang phát…"; };
+  a.onwaiting = () => { if (audStop === b) b.textContent = "⏳ Đang tải…"; };
+  a.onerror = () => { if (audStop === b) { b.classList.remove("on"); b.textContent = "⚠ Lỗi tải âm thanh – bấm lại"; audStop = null; } };
+  /* gọi play() ngay lúc bấm để điện thoại (iPhone) cho phép phát */
+  const p = a.play(); if (p) p.catch(() => { if (audStop === b) { b.classList.remove("on"); b.textContent = "▶ Bấm lại để nghe"; audStop = null; } });
+  a.ontimeupdate = () => {
+    if (audStop !== b) return;
+    if (a.currentTime < st - 0.5) { seek(); return; }
+    if (a.currentTime >= rg[ri * 2 + 1] && rg[ri * 2 + 2] != null) { ri++; a.currentTime = rg[ri * 2]; return; }
+    if (a.currentTime >= rg[ri * 2 + 1]) { a.pause(); b.classList.remove("on"); b.textContent = "▶ Nghe lại"; audStop = null; }
+  };
 });
 
 /* ===================== BÀI KIỂM TRA ===================== */
