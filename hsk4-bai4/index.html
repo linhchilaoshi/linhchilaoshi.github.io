@@ -432,7 +432,7 @@ function renderQuiz() {
       if (q.part === 4) html += `<div class="ctx">Đề 17–21 · Chọn từ điền vào chỗ trống: <b>力气 · 剩 · 更加 · 距离 · 算 · 打扰</b></div>`; }
     if (q.ctx) html += `<div class="ctx">${esc(q.ctx)}<div class="py">${esc(q.ctxpy)}</div></div>`;
     const stem = (q.zh ? `<div class="z${q.big ? " zbig" : ""}">${nl(blanks(q.zh))}</div><div class="py">${nl(blanks(q.py))}</div>` : "") + (q.t ? `<div class="ask">${esc(q.t)}</div>` : "") + (q.aud ? `<button class="btn ghost aud" data-aud="${q.aud}">▶ Nghe</button>` : "");
-    const opts = q.opts.map((o, k) => `<button class="opt" data-q="${i}" data-o="${esc(o.v)}"><span class="k">${"ABCD"[k]}.</span><span class="c">${o.zh ? `<span class="z">${esc(o.v)}</span>` : `<span class="v">${esc(o.v)}</span>`}${o.py ? `<br><span class="py">${esc(o.py)}</span>` : ""}</span></button>`).join("");
+    const opts = q.opts.map((o, k) => `<button class="opt" data-q="${i}" data-o="${esc(o.v)}"><span class="k">${"ABCDEF"[k]}.</span><span class="c">${o.zh ? `<span class="z">${esc(o.v)}</span>` : `<span class="v">${esc(o.v)}</span>`}${o.py ? `<br><span class="py">${esc(o.py)}</span>` : ""}</span></button>`).join("");
     html += `<div class="q${q.img ? " hasimg" : ""}" id="q${i}">${q.img ? `<img class="qimg" src="${q.img}" alt="" loading="lazy">` : ""}<div class="qb"><div class="head"><span class="no">${i + 1}</span><div class="stem">${stem}</div>${q.say ? `<button class="spk" data-say="${esc(q.zh.replace(/\n/g, "，"))}" aria-label="Nghe">🔊</button>` : ""}</div>
       <div class="opts">${opts}</div><div class="explain" hidden></div></div></div>`;
   });
