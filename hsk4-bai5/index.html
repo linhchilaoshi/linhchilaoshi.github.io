@@ -355,11 +355,13 @@ $("#btnStart").onclick = () => {
 $("#inName").addEventListener("keydown", e => { if (e.key === "Enter") $("#inClass").focus(); });
 $("#inClass").addEventListener("keydown", e => { if (e.key === "Enter") $("#btnStart").click(); });
 
+const SCR = {}; let curView = null;
 function show(v) {
+  if (curView) SCR[curView] = scrollY;
   $("#vVocab").hidden = v !== "vocab"; $("#vGram").hidden = v !== "gram"; $("#vQuiz").hidden = v !== "quiz";
   $("#submitbar").hidden = v !== "quiz" || submitted || CLASSMODE;
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
-  scrollTo({ top: 0 });
+  const y = SCR[v] || 0; curView = v; requestAnimationFrame(() => scrollTo({ top: y }));
 }
 $$("#tabs button").forEach(b => b.onclick = () => show(b.dataset.v));
 

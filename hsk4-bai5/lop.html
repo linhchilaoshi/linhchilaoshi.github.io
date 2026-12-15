@@ -352,11 +352,13 @@ $("#inName").addEventListener("keydown", e => { if (e.key === "Enter") $("#inCla
 $("#inClass").addEventListener("keydown", e => { if (e.key === "Enter") $("#btnStart").click(); });
 
 $("#btnClass").onclick = () => { CLASSMODE = true; $("#vStart").hidden = true; $("#tabs").hidden = false; $("#qSub").innerHTML = "Bấm đáp án là biết đúng/sai ngay. <button class='btn ghost' onclick='renderQuiz();scrollTo(0,0)'>Làm lại</button>"; renderQuiz(); show("vocab"); };
+const SCR = {}; let curView = null;
 function show(v) {
+  if (curView) SCR[curView] = scrollY;
   $("#vVocab").hidden = v !== "vocab"; $("#vGram").hidden = v !== "gram"; $("#vQuiz").hidden = v !== "quiz";
   $("#submitbar").hidden = v !== "quiz" || submitted || CLASSMODE;
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
-  scrollTo({ top: 0 });
+  const y = SCR[v] || 0; curView = v; requestAnimationFrame(() => scrollTo({ top: y }));
 }
 $$("#tabs button").forEach(b => b.onclick = () => show(b.dataset.v));
 
