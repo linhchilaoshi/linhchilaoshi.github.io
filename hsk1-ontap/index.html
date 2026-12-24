@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSK1 · Ôn tập tổng hợp · Ôn tập</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3eefb; --card:#fff; --ink:#352c46; --soft:#7d7390; --line:#e5dcf2;
+  --brand:#7c5cd6; --brand-l:#ece5fb; --pink:#e9668f; --green:#3f9d64; --green-l:#e2f4e8;
+  --red:#d9485f; --red-l:#fde5e9; --yellow:#f4c651; --yellow-l:#fff4d3;
+  --zh:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.zh{font-family:var(--zh)}
+.py{color:var(--pink);font-size:.86em}
+body.no-py .py{display:none}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 80px}
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:17px;font-weight:800;flex:1;min-width:0}
+header h1 .zh{font-weight:500}
+.who{font-size:13px;color:var(--soft)}
+.pytog{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--brand-l);color:var(--brand)}
+.pytog .sw{width:34px;height:20px;border-radius:99px;background:#cfc3ea;position:relative;transition:.2s}
+.pytog .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+body:not(.no-py) .pytog .sw{background:var(--brand)}
+body:not(.no-py) .pytog .sw::after{left:16px}
+nav.tabs{max-width:860px;margin:0 auto;padding:0 16px 10px;display:flex;gap:8px;overflow-x:auto}
+nav.tabs button{white-space:nowrap;padding:8px 14px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:14px}
+nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+/* start */
+.start{background:var(--card);border-radius:20px;padding:28px 22px;margin-top:24px;box-shadow:0 8px 30px rgba(80,50,140,.08);text-align:center}
+.start .big{font-family:var(--zh);font-size:40px;font-weight:700;margin:6px 0}
+.start p{color:var(--soft)}
+.form{display:grid;gap:12px;max-width:380px;margin:22px auto 0;text-align:left}
+.form label{font-weight:700;font-size:14px}
+.form input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;font-size:16px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.err{color:var(--red);font-size:14px;min-height:20px}
+.parts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.parts span{font-size:13px;background:var(--brand-l);color:var(--brand);padding:4px 10px;border-radius:99px;font-weight:600}
+/* section */
+.sec h2{font-size:22px;font-weight:800;margin:18px 0 4px}
+.sec .sub{color:var(--soft);margin-bottom:14px;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600}
+.chips button.on{background:var(--yellow-l);border-color:var(--yellow)}
+/* flashcards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.fc{perspective:800px;height:170px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;background:#fff;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;gap:4px}
+.fc .front .w{font-family:var(--zh);font-size:38px;font-weight:500}
+.fc .front .py{font-size:17px}
+.fc .back{transform:rotateY(180deg);background:var(--brand-l);border:none}
+.fc .back .pos{font-size:12px;font-weight:700;color:var(--brand);background:#fff;padding:2px 8px;border-radius:99px}
+.fc .back .vi{font-weight:700;font-size:16px}
+.fc .back .w2{font-family:var(--zh);font-size:22px}
+.spk{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:var(--green-l);color:var(--green);display:grid;place-items:center;font-size:15px}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
+/* grammar review */
+.gp{background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px;border:1.5px solid var(--line)}
+.gp h3{font-size:18px;display:flex;gap:10px;align-items:center}
+.gp h3 .n{width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.gp .f{margin:10px 0;padding:8px 12px;background:var(--yellow-l);border-radius:10px;font-weight:600;font-size:15px}
+.ex{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.ex .t .z{font-family:var(--zh);font-size:19px}
+.ex .t .v{color:var(--soft);font-size:14px}
+.ex .spk{position:static;flex:none}
+.hl{color:var(--red);font-weight:700}
+/* quiz */
+.part{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.part h3{font-size:19px}
+.part .pts{font-size:13px;color:var(--soft)}
+.q{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;border:1.5px solid var(--line)}
+.q.ok{border-color:var(--green);background:#f7fcf8}
+.q.bad{border-color:var(--red);background:#fffafb}
+.q .head{display:flex;gap:10px;align-items:flex-start}
+.q .no{flex:none;min-width:30px;height:30px;padding:0 6px;border-radius:9px;background:var(--brand-l);color:var(--brand);font-weight:800;display:grid;place-items:center;font-size:14px}
+.q .stem{flex:1;min-width:0}
+.q .stem .z{font-family:var(--zh);font-size:21px}
+.q .stem .z .b{display:inline-block;min-width:54px;border-bottom:2px solid var(--ink);margin:0 4px}
+.q .head .spk{position:static;flex:none}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.opts.one{grid-template-columns:1fr}
+.opt{text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fbf9fe;display:flex;gap:8px;align-items:flex-start}
+.opt .k{flex:none;font-weight:800;color:var(--soft)}
+.opt .c{min-width:0}
+.opt .c .z{font-family:var(--zh);font-size:18px}
+.opt.sel{border-color:var(--brand);background:var(--brand-l)}
+.opt.right{border-color:var(--green);background:var(--green-l)}
+.opt.wrong{border-color:var(--red);background:var(--red-l)}
+.opts.locked .opt{cursor:default}
+.explain{margin-top:10px;font-size:14px;color:var(--soft)}
+.explain b{color:var(--green)}
+.submitbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:9}
+.submitbar .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.submitbar .prog{flex:1;font-size:14px;color:var(--soft)}
+.submitbar .bar{height:6px;border-radius:9px;background:var(--line);margin-top:4px;overflow:hidden}
+.submitbar .bar i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
+.confirm{background:var(--yellow-l);border:1.5px solid var(--yellow);border-radius:14px;padding:12px 14px;margin:14px 0;display:none}
+.confirm.show{display:block}
+.confirm .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+/* result */
+.result{background:#fff;border-radius:20px;padding:22px;margin:18px 0;text-align:center;border:2px solid var(--brand)}
+.result .score{font-size:56px;font-weight:800;color:var(--brand);line-height:1.1}
+.result table{margin:14px auto 0;border-collapse:collapse;font-size:15px}
+.result td{padding:4px 12px;text-align:left}
+.result td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.save{margin-top:12px;font-weight:700}
+.save.ok{color:var(--green)} .save.fail{color:var(--red)} .save.wait{color:var(--soft)}
+.banner{background:var(--yellow-l);border:1px solid var(--yellow);border-radius:10px;padding:8px 12px;font-size:13px;margin-top:12px}
+.bigpart{margin:28px 0 4px;padding:12px 16px;border-radius:14px;background:var(--brand);color:#fff;display:flex;flex-direction:column}
+.bigpart b{font-size:20px;letter-spacing:.5px}
+.bigpart span{font-size:14px;opacity:.9}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.bank>span{background:#fff;border:1.5px dashed var(--brand);border-radius:10px;padding:4px 10px}
+.bank .zh{font-size:18px}
+.ctx{position:relative;background:var(--yellow-l);border:1.5px solid var(--yellow);border-radius:16px;padding:14px 16px 14px 16px;margin:0 0 12px}
+.ctx .z{font-family:var(--zh);font-size:19px;line-height:1.8;padding-right:44px}
+.ctx .z .b{display:inline-block;min-width:54px;border-bottom:2px solid var(--ink);margin:0 4px}
+.ctx .py{margin-top:6px;line-height:1.6}
+.ctx .spk{position:absolute;top:10px;right:10px}
+.opts.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:520px){.opts.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+[hidden]{display:none!important}
+header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){
+  .opts{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fc{height:140px}.fc .front .w{font-size:30px}.fc .back .vi{font-size:14px}
+  .start .big{font-size:30px}
+  header h1{font-size:15px}
+  .who{order:3;width:100%;margin-top:-4px}
+}
+/* ===== CHỮ TO CHO MÁY CHIẾU ===== */
+.vbar{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}.vbar .chips{margin:0}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fc,.fc .in{height:auto}
+.fc .in{display:grid;height:100%}
+.fc .face{position:relative;inset:auto;grid-area:1/1;min-width:0}
+.fc .front{padding:0 0 10px;overflow:hidden;justify-content:flex-start}
+.fc .front img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.fc .front .w{font-size:34px;font-weight:700;line-height:1.2}.fc .front .py{font-size:18px}
+.fc .back .w2{font-size:30px;font-weight:700}.fc .back .py{font-size:17px}.fc .back .vi{font-size:20px;line-height:1.3}
+.fc .spk{background:#fffd;z-index:2}
+.q.hasimg{display:grid;gap:12px}.qimg{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:12px}
+.ask{font-weight:600;color:var(--soft)}.zbig{font-size:38px!important;font-weight:700}
+.opt .c .z{font-size:22px}
+.pr{background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+.pr img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.pr .pb{padding:14px 16px}
+.pr .ln{display:flex;gap:10px;margin-top:12px;align-items:flex-start}.pr .spk{position:static;flex:none}
+.pr .z{font-family:var(--zh);font-size:23px}.pr .v{margin-top:10px;color:var(--soft)}
+#pres{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+#pres button{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:800;color:var(--brand);font-size:clamp(14px,1.6vw,26px)}
+.ptop,.pbot{display:flex;gap:10px;padding:10px 16px;align-items:center}.ptop span{flex:1;font-weight:800;color:var(--soft);font-size:clamp(16px,1.8vw,28px)}.pbot{justify-content:center;flex-wrap:wrap}
+#pFlip{background:var(--brand)!important;color:#fff!important}
+#pBody{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:0 16px;cursor:pointer}
+.pimg{min-height:0;display:grid;place-items:center}
+.pimg img{max-width:100%;max-height:100%;border-radius:20px;object-fit:contain;min-height:0}
+.ptxt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#pZh{font-size:min(22vw,calc(84vw / var(--n,2)));font-weight:700;line-height:1.15}#pPy{font-size:8vw;line-height:1.2}
+.pmean{visibility:hidden;margin-top:8px;background:var(--brand-l);border-radius:18px;padding:8px 20px;color:var(--ink)}#pVi{font-size:6.4vw;font-weight:800;line-height:1.25}#pPos{font-size:14px;color:var(--brand);font-weight:700}
+#pPy{visibility:hidden}#pres.open .pmean,#pres.open #pPy{visibility:visible}
+@media (min-width:900px){
+  .wrap,header .in,nav.tabs,.submitbar .in{max-width:1500px}
+  .wrap{padding-left:28px;padding-right:28px}
+  header h1{font-size:28px}.who{font-size:20px}.pytog{font-size:22px;padding:8px 18px}
+  nav.tabs button{font-size:24px;padding:10px 22px}
+  .start .big{font-size:84px}.start .py{font-size:36px}.start p{font-size:30px}.parts span{font-size:22px;padding:6px 18px}
+  .form{max-width:560px}.form label{font-size:22px}.form input{font-size:26px}.btn{font-size:24px;padding:14px 26px}.err{font-size:20px}
+  .sec h2{font-size:40px;margin-top:26px}.sec .sub,.hint{font-size:24px}
+  .chips button{font-size:24px;padding:8px 22px}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .fc .front{padding-bottom:16px}.fc .front .w{font-size:76px}.fc .front .py{font-size:40px}
+  .fc .back .w2{font-size:72px}.fc .back .py{font-size:38px}.fc .back .vi{font-size:44px}.fc .back .pos{font-size:22px}
+  .spk{width:56px;height:56px;font-size:27px}
+  .gp{padding:26px 32px}.gp h3{font-size:34px;gap:18px}.gp h3 .n{width:56px;height:56px;font-size:30px}.gp h3 .zh{font-size:34px!important;color:var(--brand)!important}
+  .gp .f{font-size:30px;padding:14px 20px}.ex{padding:16px 0;gap:18px}.ex .t .z{font-size:50px;line-height:1.35}.ex .py{font-size:32px}.ex .t .v{font-size:28px}
+  .pr{display:grid;grid-template-columns:42% 1fr}.pr img{height:100%}.pr .pb{padding:28px 32px;align-self:center}.pr .z{font-size:50px;line-height:1.3}.pr .py{font-size:32px}.pr .v{font-size:28px}
+  .part h3{font-size:36px}.part .pts{font-size:24px}
+  .q{padding:26px 30px;margin-bottom:22px}.q.hasimg{grid-template-columns:38% 1fr;gap:30px;align-items:center}
+  .q .no{min-width:54px;height:54px;font-size:28px}.q .head{gap:18px}.q .stem .z{font-size:46px;line-height:1.4}.zbig{font-size:84px!important}.q .stem .py{font-size:30px}.ask{font-size:30px}
+  .q .stem .z .b{min-width:110px}.opts{gap:16px;margin-top:20px}.opt{padding:16px 20px;gap:14px;font-size:30px}.opt .c .z{font-size:42px;line-height:1.3}.opt .py{font-size:28px}.opt .v{font-size:32px}
+  .explain{font-size:28px;margin-top:16px}.submitbar .prog{font-size:22px}.result{font-size:26px}.result td{font-size:26px}
+  #pBody{grid-template-columns:52% 1fr;grid-template-rows:minmax(0,1fr);gap:30px;padding:0 30px}
+  #pZh{font-size:min(17vw,30vh,calc(42vw / var(--n,2)))}#pPy{font-size:min(4.6vw,9vh)}#pVi{font-size:min(3.4vw,7vh)}#pPos{font-size:24px}
+}
+@media (max-width:520px){.fc .front .w{font-size:32px}.fc .back .vi{font-size:18px}.fc{height:auto}.parts span{font-size:14px}nav.tabs{padding-left:10px;padding-right:10px;gap:6px}nav.tabs button{font-size:13px;padding:8px 9px}}
+@media (prefers-reduced-motion:reduce){.fc .in{transition:none}}
+.ctab{display:grid;grid-template-columns:auto repeat(7,1fr);gap:6px;margin:14px 0 20px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px}
+.ctab div,.ctab button{font-family:var(--zh);text-align:center;padding:8px 2px;border-radius:10px;font-size:20px;border:0;background:none;color:inherit}
+.ctab .h{background:var(--brand-l);color:var(--brand);font-weight:700}.ctab .r{background:var(--yellow-l);font-weight:700}
+.ctab button{background:#faf7ff;cursor:pointer;line-height:1.2}.ctab button small{display:block;font-family:var(--vi,inherit);font-size:12px;color:var(--soft)}
+body.no-py .ctab button small{display:none}.ctab .x{color:var(--soft)}
+.gp .bad{margin-top:8px;padding:8px 12px;border-radius:10px;background:#fdecef;color:#b3324a;font-family:var(--zh);font-size:18px}
+.gp .bad s{text-decoration-thickness:2px}
+.rd{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.rd button{font-family:var(--zh);font-size:22px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:inherit;line-height:1.25}
+.rd button small{display:block;font-family:inherit;font-size:14px;color:var(--soft)}body.no-py .rd button small{display:none}
+.fc .front .w.l4{font-size:26px}.fc .back .w2.l4{font-size:.8em}
+@media (min-width:900px){.ctab div,.ctab button{font-size:40px;padding:14px 4px}.ctab button small{font-size:20px}.gp .bad{font-size:34px;padding:12px 18px}
+  .rd{gap:16px}.rd button{font-size:42px;padding:14px 24px}.rd button small{font-size:24px}.fc .front .w.l4{font-size:54px}}
+@media (max-width:520px){.ctab{padding:6px;gap:3px}.ctab div,.ctab button{font-size:16px;padding:6px 0}.ctab button small{font-size:9px}.fc .front .w.l4{font-size:22px}}
+.ctx{background:#fffaf0;border:1.5px solid #f1dfb8;border-radius:18px;padding:16px 18px;margin:6px 0 14px;font-family:var(--zh);font-size:19px;line-height:1.8;white-space:pre-line}
+.ctx .py{font-family:inherit;font-size:14px;color:var(--soft);line-height:1.5;margin-top:4px}.ctx b{color:var(--brand)}
+.lis{background:#eef6ff;border:1.5px solid #cfe2fb;border-radius:18px;padding:14px 18px;margin:6px 0 14px}
+.lis audio{width:100%;margin-top:8px}
+.aud{margin-top:10px;font-size:17px;padding:8px 16px}.aud.on{background:var(--brand);color:#fff}
+@media (min-width:900px){.ctx{font-size:36px;padding:26px 30px}.ctx .py{font-size:24px}.lis{font-size:24px;padding:22px 28px}.aud{font-size:26px;padding:12px 24px}}
+.wri{width:100%;box-sizing:border-box;font-family:var(--zh);font-size:22px;padding:12px 14px;border:1.5px solid #d9d0f0;border-radius:14px;resize:vertical;background:#fff}
+.wri:focus{outline:none;border-color:var(--brand)}.wwarn{color:#c0392b;font-size:15px;margin-top:6px}.wshow{margin-top:10px}
+.q.wdone{border-color:#e9c46a;background:#fffaf0}.opts:has(> .wri){display:block!important}
+@media (min-width:900px){.wri{font-size:34px}.wwarn{font-size:22px}}
+.fc .front .emo{width:100%;aspect-ratio:16/10;background:#faf7ff;display:flex;align-items:center;justify-content:center;font-size:58px;line-height:1.1;text-align:center;letter-spacing:2px;padding:6px 10px}
+.emo svg{height:1.35em;max-width:80%}.emo.phr{font-family:var(--zh);color:var(--brand);font-weight:700;font-size:26px!important;letter-spacing:0;background:var(--brand-l)!important;line-height:1.35}
+.emo .fb{font-size:1.25em}.emo .fs{font-size:.8em;align-self:flex-end;margin-bottom:.35em}.emo .on{background:var(--yellow);border-radius:50%;padding:.12em .1em}
+.fc .front .w{margin-top:8px;padding:0 6px}.fc .back{padding:12px 8px;gap:2px}
+.bx{margin-top:8px;padding-top:8px;border-top:1px dashed #c9b9ee;width:100%;font-size:15px}.bx .z{font-family:var(--zh);font-size:19px}.bx .py{font-size:14px!important}.bx .v{color:var(--soft)}
+#pImg{font-size:min(30vw,34vh);line-height:1.1;text-align:center;display:flex;align-items:center;justify-content:center}#pImg.phr{font-size:min(9vw,14vh)!important;padding:.6em;border-radius:30px}
+#pEx{margin-top:6px;font-size:4.4vw}#pEx .z{font-family:var(--zh);font-weight:600}#pEx .py,#pEx .v{font-size:.72em}
+.sechd{margin:26px 0 10px;font-size:18px;font-weight:800;color:var(--brand);scroll-margin-top:120px}
+.poshd{display:inline-block;margin:0 5px;min-width:1.35em;text-align:center;border-radius:8px;background:var(--yellow-l);border:1.5px solid var(--yellow);font-weight:800;font-size:.72em;color:#8a6410;padding:1px 4px}
+.posw{display:inline-block;margin-top:8px;background:var(--brand);color:#fff;border-radius:12px;padding:4px 16px;font-size:22px}.posw .py{color:#fff;margin-left:8px}
+.opts.pos{grid-template-columns:repeat(4,1fr)}.opts.pos .opt{justify-content:center;font-weight:800;font-size:20px}
+.ord{display:block!important}.ordl,.ordp{display:flex;flex-wrap:wrap;gap:8px}.ordl{min-height:62px;border:2px dashed var(--line);border-radius:14px;padding:8px;margin-bottom:10px;align-items:center;color:var(--soft)}
+.tile{font-family:var(--zh);font-size:22px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--brand);background:#fff;line-height:1.25;color:var(--ink);text-align:center}.tile small{display:block;font-size:13px}.tile.used{visibility:hidden}
+.ordl.right{border-color:var(--green);background:var(--green-l)}.ordl.wrong{border-color:var(--red);background:var(--red-l)}
+.sp{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px}.sp .ln{display:flex;gap:10px;align-items:flex-start}.sp .ln>div{flex:1;min-width:0}.sp .spk{position:static;flex:none}
+.sp .z{font-family:var(--zh);font-size:22px;line-height:1.4}.sp .v{color:var(--soft)}.sp .ans{margin:12px 0;padding:12px;border-radius:14px;background:var(--green-l)}.sp .btn{margin:10px 0;font-size:15px;padding:8px 16px}
+.sp .no{flex:none;min-width:30px;height:30px;border-radius:9px;background:var(--brand-l);color:var(--brand);font-weight:800;display:grid;place-items:center}
+.alt{background:var(--yellow-l);border-radius:14px;padding:12px 16px;margin-bottom:14px}.alt span{display:inline-block;background:#fff;border-radius:10px;padding:3px 10px;margin:4px 4px 0 0}
+.lopmode .sp .wri{display:none}.stem .py .b{display:inline-block;min-width:44px;border-bottom:2px solid var(--pink);margin:0 3px}
+nav.tabs{scrollbar-width:none}
+@media (min-width:900px){.fc .front .emo{font-size:120px}.emo.phr{font-size:52px!important}.bx{font-size:26px}.bx .z{font-size:36px}.bx .py{font-size:26px!important}#pImg{font-size:min(20vw,42vh)}#pImg.phr{font-size:min(6.4vw,13vh)!important}#pEx{font-size:min(3vw,6vh)}
+.sechd{font-size:32px;scroll-margin-top:170px}.posw{font-size:40px}.opts.pos .opt{font-size:36px}.tile{font-size:42px;padding:10px 24px}.tile small{font-size:24px}.ordl{min-height:120px;font-size:26px;gap:12px;padding:14px}.ordp{gap:12px}
+.sp{padding:26px 32px;font-size:28px}.sp .z{font-size:44px}.sp .btn{font-size:24px}.sp .no{min-width:54px;height:54px}.alt{font-size:28px;padding:20px 26px}}
+@media (max-width:520px){nav.tabs{gap:4px!important;padding-left:8px!important;padding-right:8px!important}nav.tabs button{flex:1 0 auto;font-size:12px!important;padding:8px 4px!important}.fc .front .emo{font-size:46px}.emo.phr{font-size:21px!important}.sechd{font-size:17px;scroll-margin-top:136px}}
+</style>
+</head>
+<body class="">
+<header>
+  <div class="in">
+    <h1>HSK1 · <span class="zh">总复习</span> Ôn tập</h1>
+    <span class="who" id="who"></span>
+    <button class="pytog" id="pyTog" aria-pressed="true"><span class="sw"></span>Pinyin</button>
+  </div>
+  <nav class="tabs" id="tabs" hidden>
+    <button data-v="vocab">① Ôn từ vựng</button>
+    <button data-v="gram">② Mẫu câu</button>
+    <button data-v="speak">③ Khẩu ngữ</button>
+    <button data-v="quiz">④ Bài tập</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- Màn hình bắt đầu -->
+  <section id="vStart" class="start">
+    <div class="big">HSK1 总复习</div><div class="py">HSK yī jí zǒng fùxí</div>
+    <p>Ôn tập tổng hợp HSK 1</p>
+    <div class="parts"><span>152 từ vựng</span><span>12 mẫu câu</span><span>7 bài khẩu ngữ</span><span>Bài tập 76 câu</span></div>
+    <div class="form">
+      <div><label for="inName">Họ và tên</label><input id="inName" autocomplete="name" placeholder="VD: Nguyễn Văn An" maxlength="60"></div>
+      <div><label for="inClass">Lớp</label><input id="inClass" placeholder="VD: 10A1" maxlength="30"></div>
+      <div class="err" id="startErr"></div>
+      <button class="btn" id="btnStart">Bắt đầu ôn tập →</button>
+    </div>
+    <div class="banner" id="demoBanner" hidden>Đang mở ở chế độ xem thử: kết quả chưa gửi lên Google Sheet.</div>
+  </section>
+
+  <!-- Ôn từ vựng -->
+  <section id="vVocab" class="sec" hidden>
+    <h2>Ôn từ vựng</h2>
+    <p class="sub">Bấm vào thẻ để lật xem nghĩa và ví dụ. Bấm 🔊 để nghe phát âm.</p>
+    <div class="vbar"><div class="chips" id="groupChips"></div><button class="btn" id="btnPres">🔍 Xem từng từ</button></div>
+    <div class="cards" id="cards"></div>
+    <p class="hint">Ôn xong hãy sang <b>② Mẫu câu</b>, <b>③ Khẩu ngữ</b> rồi <b>④ Bài tập</b>.</p>
+  </section>
+
+  <!-- Ôn ngữ pháp -->
+  <section id="vGram" class="sec" hidden>
+    <h2>12 mẫu câu trọng tâm</h2>
+    <p class="sub">Bấm 🔊 để nghe câu mẫu.</p>
+    <div id="gramList"></div>
+  </section>
+
+  <!-- Khẩu ngữ -->
+  <section id="vSpeak" class="sec" hidden>
+    <h2>Khẩu ngữ</h2>
+    <p class="sub">Nghe câu hỏi, tự trả lời thành tiếng, rồi mới bấm xem câu mẫu. Câu em gõ được lưu trên máy của em, không gửi cho cô.</p>
+    <div class="chips" id="spChips"></div>
+    <div id="spBody"></div>
+  </section>
+
+  <!-- Bài kiểm tra -->
+  <section id="vQuiz" class="sec" hidden>
+    <h2>Bài tập</h2>
+    <p class="sub" id="qSub">Chọn đáp án cho từng câu. Làm xong bấm <b>Nộp bài</b> ở cuối trang. Mỗi bạn chỉ cần nộp một lần. Bài đang làm dở được tự lưu trên máy.</p>
+    <div class="chips" id="secNav"></div>
+    <div id="quiz"></div>
+    <div class="confirm" id="confirm">
+      <div id="confirmMsg"></div>
+      <div class="row"><button class="btn" id="btnConfirm">Nộp luôn</button><button class="btn ghost" id="btnCancel">Quay lại làm tiếp</button></div>
+    </div>
+    <div id="result"></div>
+  </section>
+</main>
+
+<div id="pres" hidden>
+  <div class="ptop"><span id="pNo"></span><button id="pPyTog">Bật/tắt pinyin</button><button id="pX" aria-label="Đóng">✕ Đóng</button></div>
+  <div id="pBody"><div class="pimg"><div id="pImg"></div></div><div class="ptxt"><div id="pZh" class="zh"></div><div id="pPy" class="py"></div><div class="pmean"><div id="pVi"></div><div id="pEx"></div></div></div></div>
+  <div class="pbot"><button id="pPrev">← Trước</button><button id="pSay" data-say="" aria-label="Nghe">🔊 Nghe</button><button id="pFlip">Lật thẻ</button><button id="pNext">Sau →</button></div>
+</div>
+
+<div class="submitbar" id="submitbar" hidden>
+  <div class="in">
+    <div class="prog"><span id="progTxt">Đã làm 0/76 câu</span><div class="bar"><i id="progBar"></i></div></div>
+    <button class="btn" id="btnSubmit">Nộp bài</button>
+  </div>
+</div>
+
+<script>
+/* ===================== DỮ LIỆU BÀI HỌC ===================== */
+const BAI = "Bai101";
+const LABELS = ["A · Từ vựng (Bài 1–2)", "B · Điền từ, chọn đáp án (Bài 3, 7)", "C · Đọc hiểu (Bài 4–5)", "D · Vị trí từ, sắp xếp câu (Bài 6, 8)"];
+const GROUPS = [{"name": "Con người, gia đình, nghề nghiệp", "words": [["我 / 我们", "wǒ / wǒmen", "tôi / chúng tôi", "🙋", "我们是同学。", "Wǒmen shì tóngxué.", "Chúng tôi là bạn học."], ["你 / 你们", "nǐ / nǐmen", "bạn / các bạn", "👉", "你们好！", "Nǐmen hǎo!", "Chào các bạn!"], ["他 / 她", "tā / tā", "anh ấy / cô ấy", "👦👧", "她是老师。", "Tā shì lǎoshī.", "Cô ấy là giáo viên."], ["爸爸", "bàba", "bố", "<span class=\"fb on\">👨</span><span class=\"fs\">👧</span>", "我爸爸", "wǒ bàba", "bố tôi"], ["妈妈", "māma", "mẹ", "<span class=\"fb on\">👩</span><span class=\"fs\">👦</span>", "妈妈做饭", "māma zuòfàn", "mẹ nấu cơm"], ["哥哥", "gēge", "anh trai", "<span class=\"fb on\">👦</span><span class=\"fs\">👧</span>", "我哥哥很忙。", "Wǒ gēge hěn máng.", "Anh tôi rất bận."], ["姐姐", "jiějie", "chị gái", "<span class=\"fb on\">👧</span><span class=\"fs\">👦</span>", "有一个姐姐", "yǒu yí ge jiějie", "có một chị gái"], ["弟弟", "dìdi", "em trai", "<span class=\"fb\">👧</span><span class=\"fs on\">👦</span>", "我弟弟", "wǒ dìdi", "em trai tôi"], ["妹妹", "mèimei", "em gái", "<span class=\"fb\">👦</span><span class=\"fs on\">👧</span>", "没有妹妹", "méiyǒu mèimei", "không có em gái"], ["儿子", "érzi", "con trai", "<span class=\"fb\">👨</span><span class=\"fs on\">👦</span>", "他儿子", "tā érzi", "con trai anh ấy"], ["家", "jiā", "nhà, gia đình", "🏠", "我家", "wǒ jiā", "nhà tôi"], ["家人", "jiārén", "người nhà", "👨👩<br>👧👦", "我的家人", "wǒ de jiārén", "người nhà tôi"], ["人", "rén", "người", "🧍", "越南人", "Yuènán rén", "người Việt Nam"], ["朋友", "péngyou", "bạn bè", "👭", "好朋友", "hǎo péngyou", "bạn thân"], ["同学", "tóngxué", "bạn học", "👦🎒👧", "我的同学", "wǒ de tóngxué", "bạn học của tôi"], ["老师", "lǎoshī", "giáo viên", "👩‍🏫", "汉语老师", "Hànyǔ lǎoshī", "giáo viên tiếng Trung"], ["医生", "yīshēng", "bác sĩ", "👨‍⚕️", "他是医生。", "Tā shì yīshēng.", "Ông ấy là bác sĩ."], ["大学生", "dàxuéshēng", "sinh viên", "👩‍🎓", "是大学生", "shì dàxuéshēng", "là sinh viên"], ["名字", "míngzi", "tên", "📛", "什么名字", "shénme míngzi", "tên là gì"]]}, {"name": "Thời gian", "words": [["现在", "xiànzài", "bây giờ", "🕗", "现在八点。", "Xiànzài bā diǎn.", "Bây giờ 8 giờ."], ["今天", "jīntiān", "hôm nay", "📍📅", "今天很热。", "Jīntiān hěn rè.", "Hôm nay rất nóng."], ["明天", "míngtiān", "ngày mai", "📅➡️", "明天上午", "míngtiān shàngwǔ", "sáng mai"], ["昨天", "zuótiān", "hôm qua", "⬅️📅", "昨天晚上", "zuótiān wǎnshang", "tối qua"], ["今年", "jīnnián", "năm nay", "", "今年十五岁", "jīnnián shíwǔ suì", "năm nay 15 tuổi"], ["每天", "měitiān", "mỗi ngày", "🔁📅", "每天学习", "měitiān xuéxí", "học mỗi ngày"], ["星期日", "xīngqīrì", "chủ nhật (thứ hai: 星期一)", "", "今天是星期日。", "Jīntiān shì xīngqīrì.", "Hôm nay là chủ nhật."], ["早上", "zǎoshang", "sáng sớm", "🌅", "早上六点", "zǎoshang liù diǎn", "6 giờ sáng"], ["上午", "shàngwǔ", "buổi sáng", "🕘☀️", "上午上课", "shàngwǔ shàngkè", "buổi sáng đi học"], ["中午", "zhōngwǔ", "buổi trưa", "🕛☀️", "中午十二点", "zhōngwǔ shí'èr diǎn", "12 giờ trưa"], ["下午", "xiàwǔ", "buổi chiều", "🕒🌤️", "今天下午", "jīntiān xiàwǔ", "chiều nay"], ["晚上", "wǎnshang", "buổi tối", "🌙", "晚上十点", "wǎnshang shí diǎn", "10 giờ tối"], ["点", "diǎn", "giờ (đồng hồ)", "🕖", "七点十分", "qī diǎn shí fēn", "7 giờ 10 phút"], ["分钟", "fēnzhōng", "phút (khoảng thời gian)", "⏱️", "三分钟", "sān fēnzhōng", "ba phút"], ["月 / 号", "yuè / hào", "tháng / ngày", "📅", "八月十二号", "bā yuè shí'èr hào", "ngày 12 tháng 8"], ["生日", "shēngrì", "sinh nhật", "🎂", "我的生日", "wǒ de shēngrì", "sinh nhật của tôi"], ["……的时候", "… de shíhou", "khi, lúc", "", "下雨的时候", "xiàyǔ de shíhou", "khi trời mưa"]]}, {"name": "Địa điểm, vị trí", "words": [["学校", "xuéxiào", "trường học", "🏫", "在学校学习", "zài xuéxiào xuéxí", "học ở trường"], ["医院", "yīyuàn", "bệnh viện", "🏥", "在医院工作", "zài yīyuàn gōngzuò", "làm việc ở bệnh viện"], ["商店", "shāngdiàn", "cửa hàng", "🏪", "去商店", "qù shāngdiàn", "đi cửa hàng"], ["超市", "chāoshì", "siêu thị", "🛒", "去超市买菜", "qù chāoshì mǎi cài", "đi siêu thị mua rau"], ["书店", "shūdiàn", "hiệu sách", "📚🏬", "去书店买书", "qù shūdiàn mǎi shū", "đi hiệu sách mua sách"], ["饭店", "fàndiàn", "nhà hàng, quán ăn", "🍜🏬", "在饭店吃饭", "zài fàndiàn chīfàn", "ăn ở nhà hàng"], ["菜店", "càidiàn", "cửa hàng rau", "🥬🏪", "去菜店", "qù càidiàn", "đi cửa hàng rau"], ["外边", "wàibian", "bên ngoài", "🏡🌳", "外边很冷。", "Wàibian hěn lěng.", "Bên ngoài rất lạnh."], ["上 / 下面", "shàng / xiàmiàn", "trên / phía dưới", "⬆️⬇️", "椅子下面", "yǐzi xiàmiàn", "dưới ghế"], ["这 / 那", "zhè / nà", "này, đây / kia, đó", "👇👉", "这是书，那是手机。", "Zhè shì shū, nà shì shǒujī.", "Đây là sách, kia là điện thoại."], ["这里", "zhèlǐ", "ở đây", "📍", "这里的菜", "zhèlǐ de cài", "món ăn ở đây"]]}, {"name": "Ăn uống", "words": [["水果", "shuǐguǒ", "hoa quả", "🍎🍌🍇", "买水果", "mǎi shuǐguǒ", "mua hoa quả"], ["苹果", "píngguǒ", "táo", "🍎", "吃苹果", "chī píngguǒ", "ăn táo"], ["西瓜", "xīguā", "dưa hấu", "🍉", "吃西瓜", "chī xīguā", "ăn dưa hấu"], ["米饭", "mǐfàn", "cơm", "🍚", "吃米饭", "chī mǐfàn", "ăn cơm"], ["包子", "bāozi", "bánh bao", "<svg viewBox=\"0 0 120 100\"><ellipse cx=\"60\" cy=\"88\" rx=\"50\" ry=\"8\" fill=\"#e8dcc8\"/><path d=\"M12 72C12 38 36 24 60 14 84 24 108 38 108 72 108 88 88 90 60 90 32 90 12 88 12 72Z\" fill=\"#fff8ea\" stroke=\"#d9c3a0\" stroke-width=\"3\"/><path d=\"M60 16C52 30 40 40 30 48M60 16C56 34 50 46 47 58M60 16C64 34 70 46 73 58M60 16C68 30 80 40 90 48\" fill=\"none\" stroke=\"#d9c3a0\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"16\" r=\"5\" fill=\"#e9d4ae\"/></svg>", "做包子", "zuò bāozi", "làm bánh bao"], ["饺子", "jiǎozi", "sủi cảo", "🥟", "妈妈做的饺子", "māma zuò de jiǎozi", "sủi cảo mẹ làm"], ["菜", "cài", "rau; món ăn", "🥬🍲", "中国菜", "Zhōngguó cài", "món Trung Quốc"], ["早饭", "zǎofàn", "bữa sáng", "🌅🍳", "吃早饭", "chī zǎofàn", "ăn sáng"], ["午饭", "wǔfàn", "bữa trưa", "🕛🍱", "吃午饭", "chī wǔfàn", "ăn trưa"], ["水", "shuǐ", "nước", "💧", "喝水", "hē shuǐ", "uống nước"], ["药", "yào", "thuốc", "💊", "吃药", "chī yào", "uống thuốc (dùng 吃)"], ["食物", "shíwù", "đồ ăn", "🍱🍗", "喜欢的食物", "xǐhuan de shíwù", "đồ ăn yêu thích"]]}, {"name": "Đồ vật, con vật", "words": [["书", "shū", "sách", "📖", "一本书", "yì běn shū", "một quyển sách"], ["手机", "shǒujī", "điện thoại", "📱", "我的手机", "wǒ de shǒujī", "điện thoại của tôi"], ["号码", "hàomǎ", "số (điện thoại…)", "📱🔢", "手机号码", "shǒujī hàomǎ", "số điện thoại"], ["衣服", "yīfu", "quần áo", "👕👖", "买衣服", "mǎi yīfu", "mua quần áo"], ["东西", "dōngxi", "đồ đạc", "🛍️", "买东西", "mǎi dōngxi", "mua đồ"], ["桌子", "zhuōzi", "cái bàn", "<svg viewBox=\"0 0 140 100\"><rect x=\"8\" y=\"24\" width=\"124\" height=\"14\" rx=\"5\" fill=\"#b87742\"/><rect x=\"20\" y=\"38\" width=\"11\" height=\"54\" fill=\"#965b2a\"/><rect x=\"109\" y=\"38\" width=\"11\" height=\"54\" fill=\"#965b2a\"/></svg>", "桌子上", "zhuōzi shang", "trên bàn"], ["椅子", "yǐzi", "cái ghế", "🪑", "一个椅子", "yí ge yǐzi", "một cái ghế"], ["钱", "qián", "tiền", "💰", "多少钱？", "Duōshao qián?", "Bao nhiêu tiền?"], ["电影", "diànyǐng", "phim", "🎬", "看电影", "kàn diànyǐng", "xem phim"], ["出租车", "chūzūchē", "xe taxi", "🚕", "坐出租车", "zuò chūzūchē", "đi taxi"], ["汉语 / 中文", "Hànyǔ / Zhōngwén", "tiếng Trung", "", "学习中文", "xuéxí Zhōngwén", "học tiếng Trung"], ["汉字", "Hànzì", "chữ Hán", "", "写汉字", "xiě Hànzì", "viết chữ Hán"], ["课", "kè", "giờ học, bài học", "👩‍🏫📘", "汉语课", "Hànyǔ kè", "giờ học tiếng Trung"], ["猫", "māo", "mèo", "🐱", "一只小猫", "yì zhī xiǎo māo", "một con mèo nhỏ"], ["狗", "gǒu", "chó", "🐶", "一只小狗", "yì zhī xiǎo gǒu", "một con chó nhỏ"]]}, {"name": "Động từ", "words": [["是", "shì", "là", "", "我是学生。", "Wǒ shì xuésheng.", "Tôi là học sinh."], ["有 / 没有", "yǒu / méiyǒu", "có / không có", "", "我没有弟弟。", "Wǒ méiyǒu dìdi.", "Tôi không có em trai."], ["在", "zài", "ở", "", "他在家。", "Tā zài jiā.", "Anh ấy ở nhà."], ["叫", "jiào", "gọi là, tên là", "", "他叫小明。", "Tā jiào Xiǎomíng.", "Cậu ấy tên Tiểu Minh."], ["姓", "xìng", "họ", "", "她姓王。", "Tā xìng Wáng.", "Cô ấy họ Vương."], ["认识", "rènshi", "quen biết", "🤝", "认识他", "rènshi tā", "quen anh ấy"], ["喜欢", "xǐhuan", "thích", "😍", "喜欢看书", "xǐhuan kàn shū", "thích đọc sách"], ["觉得", "juéde", "cảm thấy, thấy rằng", "🤔", "觉得很冷", "juéde hěn lěng", "thấy rất lạnh"], ["去 / 来", "qù / lái", "đi / đến", "🚶", "来我家", "lái wǒ jiā", "đến nhà tôi"], ["回家", "huí jiā", "về nhà", "🏃🏠", "五点回家", "wǔ diǎn huí jiā", "5 giờ về nhà"], ["吃 / 喝", "chī / hē", "ăn / uống", "🍚🥤", "吃饭、喝水", "chīfàn, hē shuǐ", "ăn cơm, uống nước"], ["买", "mǎi", "mua", "🛍️💵", "买一些水果", "mǎi yìxiē shuǐguǒ", "mua một ít hoa quả"], ["做 / 做饭", "zuò / zuòfàn", "làm / nấu ăn", "👩‍🍳", "会做饭", "huì zuòfàn", "biết nấu ăn"], ["看", "kàn", "nhìn, xem, đọc", "👀", "在家看书", "zài jiā kàn shū", "đọc sách ở nhà"], ["说", "shuō", "nói", "🗣️", "说汉语", "shuō Hànyǔ", "nói tiếng Trung"], ["写", "xiě", "viết", "✍️", "写名字", "xiě míngzi", "viết tên"], ["教", "jiāo", "dạy", "👩‍🏫👦", "教我汉语", "jiāo wǒ Hànyǔ", "dạy tôi tiếng Trung"], ["学习", "xuéxí", "học tập", "📖✏️", "学习很忙", "xuéxí hěn máng", "học hành bận rộn"], ["上学 / 上课", "shàngxué / shàngkè", "đi học / lên lớp", "🎒🏫", "去学校上课", "qù xuéxiào shàngkè", "đến trường học"], ["工作", "gōngzuò", "làm việc; công việc", "💼", "做什么工作", "zuò shénme gōngzuò", "làm nghề gì"], ["上班", "shàngbān", "đi làm", "💼🏢", "今天不上班", "jīntiān bú shàngbān", "hôm nay không đi làm"], ["起床", "qǐchuáng", "thức dậy", "⏰🛏️", "六点起床", "liù diǎn qǐchuáng", "6 giờ dậy"], ["睡觉", "shuìjiào", "ngủ", "😴", "十点睡觉", "shí diǎn shuìjiào", "10 giờ đi ngủ"], ["坐", "zuò", "ngồi; đi (xe)", "🪑🚌", "坐在椅子上", "zuò zài yǐzi shang", "ngồi trên ghế"], ["玩", "wán", "chơi", "⚽🎮", "和朋友去玩", "hé péngyou qù wán", "đi chơi với bạn"], ["抱", "bào", "ôm, bế", "🤗", "抱着小狗", "bàozhe xiǎo gǒu", "đang ôm chú chó nhỏ"]]}, {"name": "Động từ năng nguyện", "words": [["想", "xiǎng", "muốn", "💭", "想买手机", "xiǎng mǎi shǒujī", "muốn mua điện thoại"], ["要", "yào", "phải; muốn, sẽ", "", "要去上班", "yào qù shàngbān", "phải đi làm"], ["能", "néng", "có thể", "", "能来吗？", "Néng lái ma?", "Có đến được không?"], ["会", "huì", "biết (do học mà có)", "", "会写汉字", "huì xiě Hànzì", "biết viết chữ Hán"]]}, {"name": "Tính từ, thời tiết", "words": [["好", "hǎo", "tốt, đẹp", "👍", "天气很好。", "Tiānqì hěn hǎo.", "Thời tiết rất đẹp."], ["大 / 小", "dà / xiǎo", "to / nhỏ", "🐘🐭", "小猫", "xiǎo māo", "mèo nhỏ"], ["好吃 / 好听", "hǎochī / hǎotīng", "ngon / hay (nghe)", "😋🎵", "很好吃", "hěn hǎochī", "rất ngon"], ["高兴", "gāoxìng", "vui", "😄", "很高兴认识你。", "Hěn gāoxìng rènshi nǐ.", "Rất vui được quen bạn."], ["忙", "máng", "bận", "🏃💦", "工作很忙", "gōngzuò hěn máng", "công việc rất bận"], ["便宜", "piányi", "rẻ", "🏷️⬇️", "衣服很便宜。", "Yīfu hěn piányi.", "Quần áo rất rẻ."], ["贵", "guì", "đắt", "💎💰", "太贵了！", "Tài guì le!", "Đắt quá!"], ["有意思", "yǒu yìsi", "thú vị", "🤩", "这本书很有意思。", "Zhè běn shū hěn yǒu yìsi.", "Quyển sách này rất hay."], ["天气", "tiānqì", "thời tiết", "🌤️🌧️", "今天的天气", "jīntiān de tiānqì", "thời tiết hôm nay"], ["冷 / 热", "lěng / rè", "lạnh / nóng", "🥶🥵", "不冷也不热", "bù lěng yě bú rè", "không lạnh cũng không nóng"], ["下雨", "xiàyǔ", "mưa", "🌧️", "今天下雨。", "Jīntiān xiàyǔ.", "Hôm nay trời mưa."], ["晴天", "qíngtiān", "trời nắng", "☀️", "喜欢晴天", "xǐhuan qíngtiān", "thích trời nắng"]]}, {"name": "Từ để hỏi", "words": [["什么", "shénme", "gì, cái gì", "", "你买什么？", "Nǐ mǎi shénme?", "Bạn mua gì?"], ["谁", "shéi", "ai", "", "他是谁？", "Tā shì shéi?", "Anh ấy là ai?"], ["哪 / 哪些", "nǎ / nǎxiē", "nào / những… nào", "", "哪国人？", "Nǎ guó rén?", "Người nước nào?"], ["哪儿 / 哪里", "nǎr / nǎlǐ", "ở đâu", "", "你去哪儿？", "Nǐ qù nǎr?", "Bạn đi đâu?"], ["几", "jǐ", "mấy (số nhỏ)", "", "现在几点？", "Xiànzài jǐ diǎn?", "Bây giờ mấy giờ?"], ["多少", "duōshao", "bao nhiêu", "", "号码是多少？", "Hàomǎ shì duōshao?", "Số là bao nhiêu?"], ["多大", "duō dà", "bao nhiêu tuổi", "", "他多大？", "Tā duō dà?", "Cậu ấy bao nhiêu tuổi?"], ["什么时候", "shénme shíhou", "khi nào", "", "什么时候回家？", "Shénme shíhou huí jiā?", "Khi nào về nhà?"], ["怎么", "zěnme", "như thế nào, bằng cách nào", "", "怎么去？", "Zěnme qù?", "Đi bằng cách nào?"], ["怎么样", "zěnmeyàng", "thế nào, ra sao", "", "天气怎么样？", "Tiānqì zěnmeyàng?", "Thời tiết thế nào?"], ["为什么", "wèishénme", "tại sao", "", "你为什么不去？", "Nǐ wèishénme bú qù?", "Sao bạn không đi?"]]}, {"name": "Số từ, lượng từ", "words": [["一 … 十", "yī … shí", "1 … 10", "🔢", "二十五", "èrshíwǔ", "25"], ["两", "liǎng", "hai (trước lượng từ)", "✌️", "两个朋友", "liǎng ge péngyou", "hai người bạn"], ["第一", "dì yī", "thứ nhất, đầu tiên", "🥇", "第一个", "dì yī ge", "cái đầu tiên"], ["个", "ge", "cái, người…", "", "三个人", "sān ge rén", "ba người"], ["本", "běn", "quyển", "📕📗", "两本书", "liǎng běn shū", "hai quyển sách"], ["只", "zhī", "con", "🐱🐶", "一只猫", "yì zhī māo", "một con mèo"], ["口", "kǒu", "(người trong nhà)", "👨👩👧👦", "四口人", "sì kǒu rén", "bốn người"], ["斤", "jīn", "cân Trung Quốc (0,5 kg)", "⚖️🍎", "一斤苹果", "yì jīn píngguǒ", "một cân (0,5 kg) táo"], ["块", "kuài", "đồng, tệ", "💴", "十五块", "shíwǔ kuài", "15 tệ"], ["岁", "suì", "tuổi", "🎂", "十五岁", "shíwǔ suì", "15 tuổi"], ["种", "zhǒng", "loại, kiểu", "", "这种天气", "zhè zhǒng tiānqì", "kiểu thời tiết này"], ["(一)些", "(yì)xiē", "một ít, một vài", "🍎🍎🍎", "一些苹果", "yìxiē píngguǒ", "một ít táo"], ["一点儿", "yìdiǎnr", "một chút", "🤏", "喝一点儿水", "hē yìdiǎnr shuǐ", "uống chút nước"]]}, {"name": "Phó từ, trợ từ, liên từ", "words": [["不", "bù", "không", "", "不想去", "bù xiǎng qù", "không muốn đi"], ["很 / 非常", "hěn / fēicháng", "rất / vô cùng", "", "非常好", "fēicháng hǎo", "vô cùng tốt"], ["最", "zuì", "nhất", "", "最喜欢", "zuì xǐhuan", "thích nhất"], ["也", "yě", "cũng", "", "我也去。", "Wǒ yě qù.", "Tôi cũng đi."], ["一起", "yìqǐ", "cùng nhau", "", "一起学习", "yìqǐ xuéxí", "cùng nhau học"], ["和", "hé", "và; với", "", "我和你", "wǒ hé nǐ", "tôi và bạn"], ["因为", "yīnwèi", "bởi vì", "", "因为下雨", "yīnwèi xiàyǔ", "vì trời mưa"], ["的", "de", "của; (nối định ngữ)", "", "老师的书", "lǎoshī de shū", "sách của cô giáo"], ["吗", "ma", "…không? (câu hỏi)", "", "你忙吗？", "Nǐ máng ma?", "Bạn bận không?"], ["呢", "ne", "còn… thì sao?", "", "我很好，你呢？", "Wǒ hěn hǎo, nǐ ne?", "Tôi khỏe, còn bạn?"], ["吧", "ba", "nhé, đi (rủ, đề nghị)", "", "我们回家吧。", "Wǒmen huí jiā ba.", "Chúng mình về nhà đi."], ["了", "le", "rồi (đã xảy ra, thay đổi)", "", "下雨了。", "Xiàyǔ le.", "Mưa rồi."]]}];
+const toW = ([zh, py, vi, emo, ez, ep, ev]) => ({zh, py, vi, emo, ez, ep, ev});
+const VOCAB = GROUPS.flatMap(g => g.words.map(toW));
+const GRAMMAR = [{"t": "Vị trí, sự tồn tại", "zh": "在 / 有", "f": "Vật + 在 + nơi chốn   ·   Nơi chốn + 有 + vật", "hl": "在|有", "ex": [["书在桌子上。", "Shū zài zhuōzi shang.", "Sách ở trên bàn."], ["桌子上有一本书。", "Zhuōzi shang yǒu yì běn shū.", "Trên bàn có một quyển sách."]], "note": ""}, {"t": "Thứ tự thời gian + địa điểm", "zh": "时间 + 在……", "f": "Ai + thời gian + 在 + nơi chốn + làm gì", "hl": "下午两点|在家", "ex": [["我下午两点在家学习。", "Wǒ xiàwǔ liǎng diǎn zài jiā xuéxí.", "2 giờ chiều tôi học ở nhà."]], "note": "Khác tiếng Việt: thời gian và địa điểm đều đứng TRƯỚC động từ."}, {"t": "Đi đâu để làm gì", "zh": "去 + nơi chốn + động từ", "f": "Ai + 去 + nơi chốn + động từ + tân ngữ", "hl": "去书店买书", "ex": [["我去书店买书。", "Wǒ qù shūdiàn mǎi shū.", "Tôi đi hiệu sách mua sách."]], "note": ""}, {"t": "Động từ năng nguyện", "zh": "能 / 会 / 想 / 要", "f": "能 / 会 / 想 / 要 + động từ", "hl": "能|会|想|要", "ex": [["你能来吗？", "Nǐ néng lái ma?", "Bạn đến được không?"], ["我会做饭。", "Wǒ huì zuòfàn.", "Tôi biết nấu ăn."], ["我想买手机。", "Wǒ xiǎng mǎi shǒujī.", "Tôi muốn mua điện thoại."], ["我要去上班。", "Wǒ yào qù shàngbān.", "Tôi phải đi làm."]], "note": "Luôn đứng trước động từ chính. 会 = biết làm nhờ học; 能 = có thể, có khả năng."}, {"t": "Quá … rồi!", "zh": "太……了", "f": "太 + tính từ + 了！", "hl": "太|了", "ex": [["这个菜太好吃了！", "Zhège cài tài hǎochī le!", "Món này ngon quá!"]], "note": ""}, {"t": "了 cuối câu", "zh": "……了", "f": "… + 了 (nêu sự thay đổi)", "hl": "了", "ex": [["昨天很热，今天冷了。", "Zuótiān hěn rè, jīntiān lěng le.", "Hôm qua rất nóng, hôm nay lạnh rồi."]], "note": ""}, {"t": "Hơi … / một chút …", "zh": "有点儿 / 一点儿", "f": "有点儿 + tính từ   ·   động từ + 一点儿 + danh từ", "hl": "有点儿|一点儿", "ex": [["今天有点儿热。", "Jīntiān yǒudiǎnr rè.", "Hôm nay hơi nóng."], ["吃一点儿水果。", "Chī yìdiǎnr shuǐguǒ.", "Ăn một chút hoa quả."]], "note": "有点儿 đứng trước tính từ, thường tỏ ý không hài lòng."}, {"t": "Một ít, một vài", "zh": "一些", "f": "Động từ + 一些 + danh từ", "hl": "一些", "ex": [["我买一些包子。", "Wǒ mǎi yìxiē bāozi.", "Tôi mua một ít bánh bao."]], "note": ""}, {"t": "Lượng từ", "zh": "数 / 这 / 那 + 量词", "f": "Số / 这 / 那 + lượng từ + danh từ", "hl": "本|只|口|个", "ex": [["一本书", "Yì běn shū", "một quyển sách"], ["一只狗", "Yì zhī gǒu", "một con chó"], ["四口人", "Sì kǒu rén", "bốn người (trong nhà)"], ["这个人", "Zhège rén", "người này"]], "note": ""}, {"t": "Cụm định ngữ có 的", "zh": "……的 + 名词", "f": "Ai + động từ + 的 + danh từ + 很 + tính từ", "hl": "的", "ex": [["爸爸做的菜很好吃。", "Bàba zuò de cài hěn hǎochī.", "Món bố nấu rất ngon."]], "note": ""}, {"t": "Cách nào? / Thế nào?", "zh": "怎么 / 怎么样", "f": "怎么 + động từ (cách làm)   ·   … + 怎么样？ (ra sao)", "hl": "怎么样|怎么", "ex": [["你怎么去学校？", "Nǐ zěnme qù xuéxiào?", "Bạn đến trường bằng cách nào?"], ["这本书怎么样？", "Zhè běn shū zěnmeyàng?", "Quyển sách này thế nào?"]], "note": ""}, {"t": "Trợ từ cuối câu", "zh": "呢 / 吧 / 吗", "f": "呢: hỏi lại   ·   吧: rủ rê, đề nghị   ·   吗: hỏi có – không", "hl": "呢|吧|吗", "ex": [["我很好，你呢？", "Wǒ hěn hǎo, nǐ ne?", "Tôi khỏe, còn bạn?"], ["我们去吧。", "Wǒmen qù ba.", "Chúng mình đi đi."], ["你忙吗？", "Nǐ máng ma?", "Bạn bận không?"]], "note": ""}];
+const SPEAK = [{"name": "10 câu hỏi", "t": "Trả lời câu hỏi", "sub": "Trả lời cả câu, không trả lời một từ. Câu mẫu chỉ là gợi ý.", "it": [{"q": ["你觉得中国菜怎么样？", "Nǐ juéde Zhōngguó cài zěnmeyàng?", "Bạn thấy món Trung Quốc thế nào?"], "a": ["我觉得中国菜很好吃。", "Wǒ juéde Zhōngguó cài hěn hǎochī.", "Tôi thấy món Trung Quốc rất ngon."]}, {"q": ["你是中国人吗？", "Nǐ shì Zhōngguó rén ma?", "Bạn là người Trung Quốc à?"], "a": ["不是，我是越南人。", "Bú shì, wǒ shì Yuènán rén.", "Không, tôi là người Việt Nam."]}, {"q": ["一斤西瓜十五块贵不贵？", "Yì jīn xīguā shíwǔ kuài guì bu guì?", "Một cân dưa hấu 15 tệ có đắt không?"], "a": ["很贵，我不想买。", "Hěn guì, wǒ bù xiǎng mǎi.", "Rất đắt, tôi không muốn mua."]}, {"q": ["你几点吃午饭？", "Nǐ jǐ diǎn chī wǔfàn?", "Bạn ăn trưa lúc mấy giờ?"], "a": ["我十二点吃午饭。", "Wǒ shí'èr diǎn chī wǔfàn.", "Tôi ăn trưa lúc 12 giờ."]}, {"q": ["今天天气怎么样？冷吗？", "Jīntiān tiānqì zěnmeyàng? Lěng ma?", "Hôm nay thời tiết thế nào? Có lạnh không?"], "a": ["今天天气很好，不冷。", "Jīntiān tiānqì hěn hǎo, bù lěng.", "Hôm nay thời tiết rất đẹp, không lạnh."]}, {"q": ["今天是星期日吗？", "Jīntiān shì xīngqīrì ma?", "Hôm nay là chủ nhật à?"], "a": ["不是，今天是星期五。", "Bú shì, jīntiān shì xīngqīwǔ.", "Không, hôm nay là thứ sáu."]}, {"q": ["你的生日是几月几号？", "Nǐ de shēngrì shì jǐ yuè jǐ hào?", "Sinh nhật bạn là ngày mấy tháng mấy?"], "a": ["我的生日是八月十二号。", "Wǒ de shēngrì shì bā yuè shí'èr hào.", "Sinh nhật tôi là ngày 12 tháng 8."]}, {"q": ["你的衣服在哪儿买？", "Nǐ de yīfu zài nǎr mǎi?", "Quần áo của bạn mua ở đâu?"], "a": ["我在商店买衣服。", "Wǒ zài shāngdiàn mǎi yīfu.", "Tôi mua quần áo ở cửa hàng."]}, {"q": ["你怎么去学校？", "Nǐ zěnme qù xuéxiào?", "Bạn đến trường bằng cách nào?"], "a": ["我坐公共汽车去学校。", "Wǒ zuò gōnggòng qìchē qù xuéxiào.", "Tôi đi xe buýt đến trường."]}, {"q": ["你喜欢去超市吗？", "Nǐ xǐhuan qù chāoshì ma?", "Bạn có thích đi siêu thị không?"], "a": ["喜欢，我喜欢去超市买水果。", "Xǐhuan, wǒ xǐhuan qù chāoshì mǎi shuǐguǒ.", "Có, tôi thích đi siêu thị mua hoa quả."]}], "alt": "不贵 bú guì (không đắt) · 有点儿冷 yǒudiǎnr lěng (hơi lạnh) · 星期一 … 星期六 xīngqīyī … xīngqīliù (thứ hai … thứ bảy) · 骑自行车 qí zìxíngchē (đi xe đạp) · 走路 zǒulù (đi bộ) · 不太喜欢 bú tài xǐhuan (không thích lắm)"}, {"name": "A1. Giới thiệu bản thân", "t": "Đề A – Chủ đề 1. Giới thiệu bản thân", "zh": "自我介绍", "py": "Zìwǒ jièshào", "it": [{"q": ["你叫什么名字？", "Nǐ jiào shénme míngzi?", "Bạn tên là gì?"], "a": ["我叫明安。", "Wǒ jiào Míng'ān.", ""]}, {"q": ["你今年多大？", "Nǐ jīnnián duō dà?", "Năm nay bạn bao nhiêu tuổi?"], "a": ["我今年十五岁。", "Wǒ jīnnián shíwǔ suì.", ""]}, {"q": ["你是哪国人？", "Nǐ shì nǎ guó rén?", "Bạn là người nước nào?"], "a": ["我是越南人。", "Wǒ shì Yuènán rén.", ""]}, {"q": ["你喜欢什么？", "Nǐ xǐhuan shénme?", "Bạn thích gì?"], "a": ["我喜欢看书，也喜欢看电影。", "Wǒ xǐhuan kàn shū, yě xǐhuan kàn diànyǐng.", ""]}, {"q": ["你在哪儿上学？", "Nǐ zài nǎr shàngxué?", "Bạn đi học ở đâu?"], "a": ["我在______学校上学。", "Wǒ zài ______ xuéxiào shàngxué.", ""]}, {"q": ["你有几个好朋友？", "Nǐ yǒu jǐ ge hǎo péngyou?", "Bạn có mấy người bạn thân?"], "a": ["我有两个好朋友。", "Wǒ yǒu liǎng ge hǎo péngyou.", ""]}], "alt": "十六岁 shíliù suì (16 tuổi) · 听音乐 tīng yīnyuè (nghe nhạc) · 踢足球 tī zúqiú (đá bóng) · 唱歌 chànggē (hát) · 三个 sān ge (ba người)", "talk": ["大家好！我叫明安，今年十五岁。我是越南人。我在______学校上学。我喜欢看书，也喜欢看电影。我有两个好朋友。很高兴认识你们！", "Dàjiā hǎo! Wǒ jiào Míng'ān, jīnnián shíwǔ suì. Wǒ shì Yuènán rén. Wǒ zài ______ xuéxiào shàngxué. Wǒ xǐhuan kàn shū, yě xǐhuan kàn diànyǐng. Wǒ yǒu liǎng ge hǎo péngyou. Hěn gāoxìng rènshi nǐmen!", "Chào mọi người! Tôi tên là Minh An, năm nay 15 tuổi. Tôi là người Việt Nam. Tôi học ở trường ______. Tôi thích đọc sách, cũng thích xem phim. Tôi có hai người bạn thân. Rất vui được quen các bạn!"]}, {"name": "A2. Món ăn yêu thích", "t": "Đề A – Chủ đề 2. Món ăn yêu thích", "zh": "我最喜欢的食物", "py": "Wǒ zuì xǐhuan de shíwù", "it": [{"q": ["你最喜欢吃什么？", "Nǐ zuì xǐhuan chī shénme?", "Bạn thích ăn món gì nhất?"], "a": ["我最喜欢吃饺子。", "Wǒ zuì xǐhuan chī jiǎozi.", ""]}, {"q": ["你早上吃什么？", "Nǐ zǎoshang chī shénme?", "Buổi sáng bạn ăn gì?"], "a": ["我早上吃包子。", "Wǒ zǎoshang chī bāozi.", ""]}, {"q": ["你喜欢吃水果吗？", "Nǐ xǐhuan chī shuǐguǒ ma?", "Bạn thích ăn hoa quả không?"], "a": ["喜欢，我最喜欢吃苹果。", "Xǐhuan, wǒ zuì xǐhuan chī píngguǒ.", ""]}, {"q": ["你中午吃什么？", "Nǐ zhōngwǔ chī shénme?", "Buổi trưa bạn ăn gì?"], "a": ["我中午吃米饭和菜。", "Wǒ zhōngwǔ chī mǐfàn hé cài.", ""]}, {"q": ["你妈妈会做饭吗？", "Nǐ māma huì zuòfàn ma?", "Mẹ bạn biết nấu ăn không?"], "a": ["会，我妈妈做的菜很好吃。", "Huì, wǒ māma zuò de cài hěn hǎochī.", ""]}, {"q": ["你和谁吃饭？", "Nǐ hé shéi chīfàn?", "Bạn ăn cơm cùng ai?"], "a": ["我和家人一起吃饭。", "Wǒ hé jiārén yìqǐ chīfàn.", ""]}], "alt": "米粉 mǐfěn (bún, phở) · 面包 miànbāo (bánh mì) · 鸡蛋 jīdàn (trứng gà) · 香蕉 xiāngjiāo (chuối) · 西瓜 xīguā (dưa hấu)", "talk": ["我最喜欢的食物是饺子。我妈妈会做饭，她做的饺子很好吃。我早上吃包子，中午吃米饭和菜。我也喜欢吃水果，最喜欢吃苹果。我每天和家人一起吃饭。", "Wǒ zuì xǐhuan de shíwù shì jiǎozi. Wǒ māma huì zuòfàn, tā zuò de jiǎozi hěn hǎochī. Wǒ zǎoshang chī bāozi, zhōngwǔ chī mǐfàn hé cài. Wǒ yě xǐhuan chī shuǐguǒ, zuì xǐhuan chī píngguǒ. Wǒ měitiān hé jiārén yìqǐ chīfàn.", "Món tôi thích nhất là sủi cảo. Mẹ tôi biết nấu ăn, sủi cảo mẹ làm rất ngon. Buổi sáng tôi ăn bánh bao, buổi trưa ăn cơm và thức ăn. Tôi cũng thích ăn hoa quả, thích nhất là táo. Mỗi ngày tôi ăn cơm cùng gia đình."]}, {"name": "A3. Thời tiết yêu thích", "t": "Đề A – Chủ đề 3. Thời tiết yêu thích", "zh": "我喜欢的天气", "py": "Wǒ xǐhuan de tiānqì", "it": [{"q": ["你喜欢什么样的天气？", "Nǐ xǐhuan shénmeyàng de tiānqì?", "Bạn thích kiểu thời tiết nào?"], "a": ["我喜欢晴天。", "Wǒ xǐhuan qíngtiān.", ""]}, {"q": ["今天天气怎么样？", "Jīntiān tiānqì zěnmeyàng?", "Hôm nay thời tiết thế nào?"], "a": ["今天天气很好，不冷也不热。", "Jīntiān tiānqì hěn hǎo, bù lěng yě bú rè.", ""]}, {"q": ["下雨的时候，你喜欢做什么？", "Xiàyǔ de shíhou, nǐ xǐhuan zuò shénme?", "Khi trời mưa, bạn thích làm gì?"], "a": ["下雨的时候，我喜欢在家看书。", "Xiàyǔ de shíhou, wǒ xǐhuan zài jiā kàn shū.", ""]}, {"q": ["你为什么喜欢这种天气？", "Nǐ wèishénme xǐhuan zhè zhǒng tiānqì?", "Tại sao bạn thích kiểu thời tiết này?"], "a": ["因为晴天的时候，我能和朋友去玩。", "Yīnwèi qíngtiān de shíhou, wǒ néng hé péngyou qù wán.", ""]}, {"q": ["晴天的时候，你喜欢去哪儿？", "Qíngtiān de shíhou, nǐ xǐhuan qù nǎr?", "Khi trời nắng, bạn thích đi đâu?"], "a": ["晴天的时候，我喜欢去公园。", "Qíngtiān de shíhou, wǒ xǐhuan qù gōngyuán.", ""]}, {"q": ["你喜欢和朋友去玩吗？", "Nǐ xǐhuan hé péngyou qù wán ma?", "Bạn có thích đi chơi cùng bạn bè không?"], "a": ["喜欢，我喜欢和朋友去看电影。", "Xǐhuan, wǒ xǐhuan hé péngyou qù kàn diànyǐng.", ""]}], "alt": "公园 gōngyuán (công viên) · 雨天 yǔtiān (ngày mưa) · 有点儿热 yǒudiǎnr rè (hơi nóng) · 睡觉 shuìjiào (ngủ) · 去书店 qù shūdiàn (đi hiệu sách)", "talk": ["我喜欢晴天。今天天气很好，不冷也不热。晴天的时候，我喜欢和朋友去公园玩。下雨的时候，我喜欢在家看书。你呢？你喜欢什么样的天气？", "Wǒ xǐhuan qíngtiān. Jīntiān tiānqì hěn hǎo, bù lěng yě bú rè. Qíngtiān de shíhou, wǒ xǐhuan hé péngyou qù gōngyuán wán. Xiàyǔ de shíhou, wǒ xǐhuan zài jiā kàn shū. Nǐ ne? Nǐ xǐhuan shénmeyàng de tiānqì?", "Tôi thích trời nắng. Hôm nay thời tiết rất đẹp, không lạnh cũng không nóng. Khi trời nắng, tôi thích đi công viên chơi với bạn. Khi trời mưa, tôi thích ở nhà đọc sách. Còn bạn? Bạn thích kiểu thời tiết nào?"]}, {"name": "B1. Giáo viên tiếng Trung", "t": "Đề B – Chủ đề 1. Giáo viên tiếng Trung", "zh": "我的汉语老师", "py": "Wǒ de Hànyǔ lǎoshī", "it": [{"q": ["你的汉语老师姓什么？", "Nǐ de Hànyǔ lǎoshī xìng shénme?", "Giáo viên tiếng Trung của bạn họ gì?"], "a": ["我的汉语老师姓阮。", "Wǒ de Hànyǔ lǎoshī xìng Ruǎn.", ""]}, {"q": ["你的老师教你什么？", "Nǐ de lǎoshī jiāo nǐ shénme?", "Giáo viên dạy bạn điều gì?"], "a": ["我的老师教我说汉语、写汉字。", "Wǒ de lǎoshī jiāo wǒ shuō Hànyǔ, xiě Hànzì.", ""]}, {"q": ["你喜欢你的汉语老师吗？", "Nǐ xǐhuan nǐ de Hànyǔ lǎoshī ma?", "Bạn có thích giáo viên tiếng Trung của mình không?"], "a": ["喜欢，我很喜欢我的汉语老师。", "Xǐhuan, wǒ hěn xǐhuan wǒ de Hànyǔ lǎoshī.", ""]}, {"q": ["你的汉语老师是哪国人？", "Nǐ de Hànyǔ lǎoshī shì nǎ guó rén?", "Giáo viên tiếng Trung của bạn là người nước nào?"], "a": ["我的汉语老师是越南人。", "Wǒ de Hànyǔ lǎoshī shì Yuènán rén.", ""]}, {"q": ["你的老师教你写汉字吗？", "Nǐ de lǎoshī jiāo nǐ xiě Hànzì ma?", "Giáo viên của bạn có dạy bạn viết chữ Hán không?"], "a": ["教，老师教我们写汉字。", "Jiāo, lǎoshī jiāo wǒmen xiě Hànzì.", ""]}, {"q": ["你的汉语课有意思吗？", "Nǐ de Hànyǔ kè yǒu yìsi ma?", "Giờ học tiếng Trung của bạn có thú vị không?"], "a": ["有意思，我的汉语课很有意思。", "Yǒu yìsi, wǒ de Hànyǔ kè hěn yǒu yìsi.", ""]}], "alt": "陈 Chén (họ Trần) · 黎 Lí (họ Lê) · 范 Fàn (họ Phạm) · 中国人 Zhōngguó rén (người Trung Quốc) · 非常有意思 fēicháng yǒu yìsi (vô cùng thú vị)", "talk": ["我的汉语老师姓阮，她是越南人。她教我们说汉语、写汉字。她的汉语课很有意思。我很喜欢我的汉语老师。", "Wǒ de Hànyǔ lǎoshī xìng Ruǎn, tā shì Yuènán rén. Tā jiāo wǒmen shuō Hànyǔ, xiě Hànzì. Tā de Hànyǔ kè hěn yǒu yìsi. Wǒ hěn xǐhuan wǒ de Hànyǔ lǎoshī.", "Giáo viên tiếng Trung của tôi họ Nguyễn, cô là người Việt Nam. Cô dạy chúng tôi nói tiếng Trung, viết chữ Hán. Giờ tiếng Trung của cô rất thú vị. Tôi rất thích giáo viên tiếng Trung của mình."]}, {"name": "B2. Giới thiệu gia đình", "t": "Đề B – Chủ đề 2. Giới thiệu gia đình", "zh": "我的家人", "py": "Wǒ de jiārén", "it": [{"q": ["你家有几口人？", "Nǐ jiā yǒu jǐ kǒu rén?", "Nhà bạn có mấy người?"], "a": ["我家有四口人。", "Wǒ jiā yǒu sì kǒu rén.", ""]}, {"q": ["你有哥哥/姐姐/妹妹/弟弟吗？", "Nǐ yǒu gēge / jiějie / mèimei / dìdi ma?", "Bạn có anh trai / chị gái / em gái / em trai không?"], "a": ["我有一个弟弟，没有哥哥。", "Wǒ yǒu yí ge dìdi, méiyǒu gēge.", ""]}, {"q": ["你妈妈做什么工作？", "Nǐ māma zuò shénme gōngzuò?", "Mẹ bạn làm nghề gì?"], "a": ["我妈妈是医生，她在医院工作。", "Wǒ māma shì yīshēng, tā zài yīyuàn gōngzuò.", ""]}, {"q": ["你家有哪些人？", "Nǐ jiā yǒu nǎxiē rén?", "Gia đình bạn có những ai?"], "a": ["我家有爸爸、妈妈、弟弟和我。", "Wǒ jiā yǒu bàba, māma, dìdi hé wǒ.", ""]}, {"q": ["你爸爸做什么工作？", "Nǐ bàba zuò shénme gōngzuò?", "Bố bạn làm nghề gì?"], "a": ["我爸爸是老师。", "Wǒ bàba shì lǎoshī.", ""]}, {"q": ["你们一家人一起做什么？", "Nǐmen yì jiā rén yìqǐ zuò shénme?", "Gia đình bạn làm gì cùng nhau?"], "a": ["我们一起吃饭、看电影。", "Wǒmen yìqǐ chīfàn, kàn diànyǐng.", ""]}], "alt": "三口人 sān kǒu rén (ba người) · 工人 gōngrén (công nhân) · 司机 sījī (lái xe) · 农民 nóngmín (nông dân) · 在公司上班 zài gōngsī shàngbān (làm ở công ty)", "talk": ["我家有四口人：爸爸、妈妈、弟弟和我。我爸爸是老师，他在学校工作。我妈妈是医生，她在医院工作。我弟弟是学生。晚上我们一起吃饭、看电影。我很喜欢我的家。", "Wǒ jiā yǒu sì kǒu rén: bàba, māma, dìdi hé wǒ. Wǒ bàba shì lǎoshī, tā zài xuéxiào gōngzuò. Wǒ māma shì yīshēng, tā zài yīyuàn gōngzuò. Wǒ dìdi shì xuésheng. Wǎnshang wǒmen yìqǐ chīfàn, kàn diànyǐng. Wǒ hěn xǐhuan wǒ de jiā.", "Nhà tôi có bốn người: bố, mẹ, em trai và tôi. Bố tôi là giáo viên, bố làm việc ở trường học. Mẹ tôi là bác sĩ, mẹ làm việc ở bệnh viện. Em trai tôi là học sinh. Buổi tối chúng tôi cùng ăn cơm, xem phim. Tôi rất thích gia đình mình."]}, {"name": "B3. Giới thiệu một ngày", "t": "Đề B – Chủ đề 3. Giới thiệu một ngày", "zh": "我的一天", "py": "Wǒ de yì tiān", "it": [{"q": ["你每天几点起床？", "Nǐ měitiān jǐ diǎn qǐchuáng?", "Mỗi ngày bạn dậy lúc mấy giờ?"], "a": ["我每天六点起床。", "Wǒ měitiān liù diǎn qǐchuáng.", ""]}, {"q": ["你中午在哪儿吃饭？", "Nǐ zhōngwǔ zài nǎr chīfàn?", "Buổi trưa bạn ăn cơm ở đâu?"], "a": ["我中午在学校吃饭。", "Wǒ zhōngwǔ zài xuéxiào chīfàn.", ""]}, {"q": ["你晚上几点睡觉？", "Nǐ wǎnshang jǐ diǎn shuìjiào?", "Buổi tối bạn ngủ lúc mấy giờ?"], "a": ["我晚上十点睡觉。", "Wǒ wǎnshang shí diǎn shuìjiào.", ""]}, {"q": ["你早上几点吃早饭？", "Nǐ zǎoshang jǐ diǎn chī zǎofàn?", "Buổi sáng bạn ăn sáng lúc mấy giờ?"], "a": ["我早上六点半吃早饭。", "Wǒ zǎoshang liù diǎn bàn chī zǎofàn.", ""]}, {"q": ["你每天几点去学校？", "Nǐ měitiān jǐ diǎn qù xuéxiào?", "Mỗi ngày bạn đến trường lúc mấy giờ?"], "a": ["我每天七点去学校。", "Wǒ měitiān qī diǎn qù xuéxiào.", ""]}, {"q": ["你下午几点回家？", "Nǐ xiàwǔ jǐ diǎn huí jiā?", "Buổi chiều bạn về nhà lúc mấy giờ?"], "a": ["我下午五点回家。", "Wǒ xiàwǔ wǔ diǎn huí jiā.", ""]}], "alt": "半 bàn (rưỡi) · 七点十分 qī diǎn shí fēn (7 giờ 10) · 十一点 shíyī diǎn (11 giờ) · 在家 zài jiā (ở nhà) · 在饭店 zài fàndiàn (ở quán ăn)", "talk": ["我每天六点起床，六点半吃早饭，七点去学校。我上午上课，中午在学校吃饭。下午五点我回家。晚上我学习汉语，十点睡觉。我每天很忙，也很高兴。", "Wǒ měitiān liù diǎn qǐchuáng, liù diǎn bàn chī zǎofàn, qī diǎn qù xuéxiào. Wǒ shàngwǔ shàngkè, zhōngwǔ zài xuéxiào chīfàn. Xiàwǔ wǔ diǎn wǒ huí jiā. Wǎnshang wǒ xuéxí Hànyǔ, shí diǎn shuìjiào. Wǒ měitiān hěn máng, yě hěn gāoxìng.", "Mỗi ngày tôi dậy lúc 6 giờ, 6 rưỡi ăn sáng, 7 giờ đến trường. Buổi sáng tôi lên lớp, buổi trưa ăn cơm ở trường. 5 giờ chiều tôi về nhà. Buổi tối tôi học tiếng Trung, 10 giờ đi ngủ. Mỗi ngày tôi rất bận, cũng rất vui."]}];
+const QDATA = [{"part": 1, "zh": "便宜", "py": "piányi", "big": 1, "say": 1, "t": "Từ này có nghĩa là gì?", "o": [["bên ngoài"], ["điện thoại"], ["quần áo"], ["rẻ"]], "a": "rẻ", "ex": "便宜 (piányi) = rẻ", "sec": "Bài 1. Chọn nghĩa đúng của từ"}, {"part": 1, "zh": "医院", "py": "yīyuàn", "big": 1, "say": 1, "t": "Từ này có nghĩa là gì?", "o": [["bên ngoài"], ["thức dậy"], ["bệnh viện"], ["táo"]], "a": "bệnh viện", "ex": "医院 (yīyuàn) = bệnh viện"}, {"part": 1, "zh": "起床", "py": "qǐchuáng", "big": 1, "say": 1, "t": "Từ này có nghĩa là gì?", "o": [["bệnh viện"], ["điện thoại"], ["thức dậy"], ["cùng nhau"]], "a": "thức dậy", "ex": "起床 (qǐchuáng) = thức dậy"}, {"part": 1, "zh": "手机", "py": "shǒujī", "big": 1, "say": 1, "t": "Từ này có nghĩa là gì?", "o": [["bệnh viện"], ["quần áo"], ["quen biết"], ["điện thoại"]], "a": "điện thoại", "ex": "手机 (shǒujī) = điện thoại"}, {"part": 1, "zh": "衣服", "py": "yīfu", "big": 1, "say": 1, "t": "Từ này có nghĩa là gì?", "o": [["quần áo"], ["trời mưa"], ["điện thoại"], ["quen biết"]], "a": "quần áo", "ex": "衣服 (yīfu) = quần áo"}, {"part": 1, "zh": "认识", "py": "rènshi", "big": 1, "say": 1, "t": "Từ này có nghĩa là gì?", "o": [["trời mưa"], ["quen biết"], ["rẻ"], ["táo"]], "a": "quen biết", "ex": "认识 (rènshi) = quen biết"}, {"part": 1, "zh": "外边", "py": "wàibian", "big": 1, "say": 1, "t": "Từ này có nghĩa là gì?", "o": [["trời mưa"], ["cùng nhau"], ["rẻ"], ["bên ngoài"]], "a": "bên ngoài", "ex": "外边 (wàibian) = bên ngoài"}, {"part": 1, "zh": "苹果", "py": "píngguǒ", "big": 1, "say": 1, "t": "Từ này có nghĩa là gì?", "o": [["táo"], ["bệnh viện"], ["trời mưa"], ["quen biết"]], "a": "táo", "ex": "苹果 (píngguǒ) = táo"}, {"part": 1, "zh": "下雨", "py": "xiàyǔ", "big": 1, "say": 1, "t": "Từ này có nghĩa là gì?", "o": [["bệnh viện"], ["quần áo"], ["trời mưa"], ["bên ngoài"]], "a": "trời mưa", "ex": "下雨 (xiàyǔ) = trời mưa"}, {"part": 1, "zh": "一起", "py": "yìqǐ", "big": 1, "say": 1, "t": "Từ này có nghĩa là gì?", "o": [["cùng nhau"], ["quần áo"], ["bệnh viện"], ["táo"]], "a": "cùng nhau", "ex": "一起 (yìqǐ) = cùng nhau"}, {"part": 1, "t": "Từ nào khác nhóm với các từ còn lại?", "lb": "Từ khác nhóm: 苹果 / 米饭 / 包子 / 桌子", "o": [["苹果", "píngguǒ"], ["米饭", "mǐfàn"], ["包子", "bāozi"], ["桌子", "zhuōzi"]], "a": "桌子", "ex": "桌子 là đồ vật, các từ còn lại là đồ ăn.", "sec": "Bài 2. Chọn từ khác nhóm với các từ còn lại"}, {"part": 1, "t": "Từ nào khác nhóm với các từ còn lại?", "lb": "Từ khác nhóm: 医生 / 老师 / 学校 / 大学生", "o": [["医生", "yīshēng"], ["老师", "lǎoshī"], ["学校", "xuéxiào"], ["大学生", "dàxuéshēng"]], "a": "学校", "ex": "学校 là nơi chốn, các từ còn lại chỉ người."}, {"part": 1, "t": "Từ nào khác nhóm với các từ còn lại?", "lb": "Từ khác nhóm: 昨天 / 今天 / 明天 / 天气", "o": [["昨天", "zuótiān"], ["今天", "jīntiān"], ["明天", "míngtiān"], ["天气", "tiānqì"]], "a": "天气", "ex": "天气 = thời tiết, không chỉ ngày."}, {"part": 1, "t": "Từ nào khác nhóm với các từ còn lại?", "lb": "Từ khác nhóm: 哥哥 / 朋友 / 妹妹 / 弟弟", "o": [["哥哥", "gēge"], ["朋友", "péngyou"], ["妹妹", "mèimei"], ["弟弟", "dìdi"]], "a": "朋友", "ex": "朋友 không phải người trong nhà."}, {"part": 1, "t": "Từ nào khác nhóm với các từ còn lại?", "lb": "Từ khác nhóm: 商店 / 起床 / 超市 / 书店", "o": [["商店", "shāngdiàn"], ["起床", "qǐchuáng"], ["超市", "chāoshì"], ["书店", "shūdiàn"]], "a": "起床", "ex": "起床 là động từ, các từ còn lại là nơi mua bán."}, {"part": 1, "t": "Từ nào khác nhóm với các từ còn lại?", "lb": "Từ khác nhóm: 冷 / 热 / 忙 / 买", "o": [["冷", "lěng"], ["热", "rè"], ["忙", "máng"], ["买", "mǎi"]], "a": "买", "ex": "买 là động từ, các từ còn lại là tính từ."}, {"part": 2, "zh": "很高兴___你。", "say": 1, "o": [["怎么样", "zěnmeyàng"], ["也", "yě"], ["认识", "rènshi"], ["本", "běn"], ["便宜", "piányi"]], "a": "认识", "ex": "很高兴认识你。 — Rất vui được quen bạn.", "sec": "Bài 3. Chọn từ thích hợp điền vào chỗ trống", "py": "Hěn gāoxìng ___ nǐ."}, {"part": 2, "zh": "昨天天气___？", "say": 1, "o": [["怎么样", "zěnmeyàng"], ["也", "yě"], ["认识", "rènshi"], ["本", "běn"], ["便宜", "piányi"]], "a": "怎么样", "ex": "昨天天气怎么样？ — Thời tiết hôm qua thế nào?", "py": "Zuótiān tiānqì ___?"}, {"part": 2, "zh": "这个商店的衣服很___，我想买一些。", "say": 1, "o": [["怎么样", "zěnmeyàng"], ["也", "yě"], ["认识", "rènshi"], ["本", "běn"], ["便宜", "piányi"]], "a": "便宜", "ex": "这个商店的衣服很便宜，我想买一些。 — Quần áo ở cửa hàng này rất rẻ, tôi muốn mua một ít.", "py": "Zhège shāngdiàn de yīfu hěn ___, wǒ xiǎng mǎi yìxiē."}, {"part": 2, "zh": "我有三___中文书。", "say": 1, "o": [["怎么样", "zěnmeyàng"], ["也", "yě"], ["认识", "rènshi"], ["本", "běn"], ["便宜", "piányi"]], "a": "本", "ex": "我有三本中文书。 — Tôi có ba quyển sách tiếng Trung.", "py": "Wǒ yǒu sān ___ Zhōngwén shū."}, {"part": 2, "zh": "他是学生，我___是学生。", "say": 1, "o": [["怎么样", "zěnmeyàng"], ["也", "yě"], ["认识", "rènshi"], ["本", "běn"], ["便宜", "piányi"]], "a": "也", "ex": "他是学生，我也是学生。 — Anh ấy là học sinh, tôi cũng là học sinh.", "py": "Tā shì xuésheng, wǒ ___ shì xuésheng."}, {"part": 2, "zh": "我爸爸___家看书。", "say": 1, "o": [["在", "zài"], ["呢", "ne"], ["几", "jǐ"], ["喝", "hē"], ["会", "huì"]], "a": "在", "ex": "我爸爸在家看书。 — Bố tôi đọc sách ở nhà.", "py": "Wǒ bàba ___ jiā kàn shū."}, {"part": 2, "zh": "你想___水吗？", "say": 1, "o": [["在", "zài"], ["呢", "ne"], ["几", "jǐ"], ["喝", "hē"], ["会", "huì"]], "a": "喝", "ex": "你想喝水吗？ — Bạn muốn uống nước không?", "py": "Nǐ xiǎng ___ shuǐ ma?"}, {"part": 2, "zh": "你每天___点起床？", "say": 1, "o": [["在", "zài"], ["呢", "ne"], ["几", "jǐ"], ["喝", "hē"], ["会", "huì"]], "a": "几", "ex": "你每天几点起床？ — Mỗi ngày bạn dậy lúc mấy giờ?", "py": "Nǐ měitiān ___ diǎn qǐchuáng?"}, {"part": 2, "zh": "我姐姐___写汉字，我不会。", "say": 1, "o": [["在", "zài"], ["呢", "ne"], ["几", "jǐ"], ["喝", "hē"], ["会", "huì"]], "a": "会", "ex": "我姐姐会写汉字，我不会。 — Chị tôi biết viết chữ Hán, tôi không biết.", "py": "Wǒ jiějie ___ xiě Hànzì, wǒ bú huì."}, {"part": 2, "zh": "我是越南人，你___？", "say": 1, "o": [["在", "zài"], ["呢", "ne"], ["几", "jǐ"], ["喝", "hē"], ["会", "huì"]], "a": "呢", "ex": "我是越南人，你呢？ — Tôi là người Việt Nam, còn bạn?", "py": "Wǒ shì Yuènán rén, nǐ ___?"}, {"part": 2, "zh": "手机___桌子上。", "say": 1, "o": [["是", "shì"], ["有", "yǒu"], ["在", "zài"]], "a": "在", "ex": "手机在桌子上。 — Điện thoại ở trên bàn.", "sec": "Bài 7. Chọn đáp án đúng nhất", "py": "Shǒujī ___ zhuōzi shang."}, {"part": 2, "zh": "桌子上___一本书。", "say": 1, "o": [["有", "yǒu"], ["在", "zài"], ["去", "qù"]], "a": "有", "ex": "桌子上有一本书。 — Trên bàn có một quyển sách.", "py": "Zhuōzi shang ___ yì běn shū."}, {"part": 2, "zh": "你___喜欢晴天？", "say": 1, "o": [["为什么", "wèishénme"], ["多少", "duōshao"], ["哪儿", "nǎr"]], "a": "为什么", "ex": "你为什么喜欢晴天？ — Tại sao bạn thích trời nắng?", "py": "Nǐ ___ xǐhuan qíngtiān?"}, {"part": 2, "zh": "我家有一___小狗。", "say": 1, "o": [["本", "běn"], ["口", "kǒu"], ["只", "zhī"]], "a": "只", "ex": "我家有一只小狗。 — Nhà tôi có một con chó nhỏ.", "py": "Wǒ jiā yǒu yì ___ xiǎo gǒu."}, {"part": 2, "zh": "这个汉字___写？", "say": 1, "o": [["怎么", "zěnme"], ["怎么样", "zěnmeyàng"], ["谁", "shéi"]], "a": "怎么", "ex": "这个汉字怎么写？ — Chữ Hán này viết thế nào?", "py": "Zhège Hànzì ___ xiě?"}, {"part": 2, "zh": "他家有五___人。", "say": 1, "o": [["只", "zhī"], ["口", "kǒu"], ["本", "běn"]], "a": "口", "ex": "他家有五口人。 — Nhà anh ấy có năm người.", "py": "Tā jiā yǒu wǔ ___ rén."}, {"part": 2, "zh": "苹果___钱？", "say": 1, "o": [["几", "jǐ"], ["多大", "duō dà"], ["多少", "duōshao"]], "a": "多少", "ex": "苹果多少钱？ — Táo bao nhiêu tiền?", "py": "Píngguǒ ___ qián?"}, {"part": 2, "zh": "妹妹想___衣服。", "say": 1, "o": [["喝", "hē"], ["买", "mǎi"], ["坐", "zuò"]], "a": "买", "ex": "妹妹想买衣服。 — Em gái muốn mua quần áo.", "py": "Mèimei xiǎng ___ yīfu."}, {"part": 2, "zh": "今天太热___！", "say": 1, "o": [["了", "le"], ["吗", "ma"], ["的", "de"]], "a": "了", "ex": "今天太热了！ — Hôm nay nóng quá!", "py": "Jīntiān tài rè ___!"}, {"part": 2, "zh": "我们晚上去吃饺子___。", "say": 1, "o": [["呢", "ne"], ["吧", "ba"], ["几", "jǐ"]], "a": "吧", "ex": "我们晚上去吃饺子吧。 — Tối nay chúng mình đi ăn sủi cảo nhé.", "py": "Wǒmen wǎnshang qù chī jiǎozi ___."}, {"part": 3, "ctx": "我上午去学校上课，下午和朋友去看电影。", "zh": "他下午做什么？", "o": [["上课", "shàngkè"], ["看电影", "kàn diànyǐng"], ["买东西", "mǎi dōngxi"]], "a": "看电影", "ex": "Câu “下午和朋友去看电影”: buổi chiều đi xem phim với bạn.", "sec": "Bài 4. Đọc và chọn đáp án đúng", "py": "Tā xiàwǔ zuò shénme?", "ctxpy": "Wǒ shàngwǔ qù xuéxiào shàngkè, xiàwǔ hé péngyou qù kàn diànyǐng."}, {"part": 3, "ctx": "王医生是我爸爸的朋友，他在医院工作，每天很忙。", "zh": "王医生：", "o": [["是老师", "shì lǎoshī"], ["不忙", "bù máng"], ["在医院工作", "zài yīyuàn gōngzuò"]], "a": "在医院工作", "ex": "“他在医院工作”: làm việc ở bệnh viện.", "py": "Wáng yīshēng:", "ctxpy": "Wáng yīshēng shì wǒ bàba de péngyou, tā zài yīyuàn gōngzuò, měitiān hěn máng."}, {"part": 3, "ctx": "现在是七点，我们八点去学校吧。", "zh": "他们几点去学校？", "o": [["7:00"], ["7:30"], ["8:00"]], "a": "8:00", "ex": "“我们八点去学校吧”: 8 giờ đến trường.", "py": "Tāmen jǐ diǎn qù xuéxiào?", "ctxpy": "Xiànzài shì qī diǎn, wǒmen bā diǎn qù xuéxiào ba."}, {"part": 3, "ctx": "昨天下雨，有点儿冷。今天是晴天，不冷了。", "zh": "今天天气怎么样？", "o": [["晴天", "qíngtiān"], ["下雨", "xiàyǔ"], ["很冷", "hěn lěng"]], "a": "晴天", "ex": "“今天是晴天”: hôm nay trời nắng.", "py": "Jīntiān tiānqì zěnmeyàng?", "ctxpy": "Zuótiān xiàyǔ, yǒudiǎnr lěng. Jīntiān shì qíngtiān, bù lěng le."}, {"part": 3, "ctx": "我家有四口人：爸爸、妈妈、姐姐和我。", "zh": "他没有：", "o": [["姐姐", "jiějie"], ["哥哥", "gēge"], ["妈妈", "māma"]], "a": "哥哥", "ex": "Nhà có bố, mẹ, chị gái và “tôi”, không có anh trai.", "py": "Tā méiyǒu:", "ctxpy": "Wǒ jiā yǒu sì kǒu rén: bàba, māma, jiějie hé wǒ."}, {"part": 3, "ctx": "这本书是我妹妹的，那本书是我的。", "zh": "“这本书”是谁的？", "o": [["我的", "wǒ de"], ["妹妹的", "mèimei de"], ["姐姐的", "jiějie de"]], "a": "妹妹的", "ex": "“这本书是我妹妹的”: quyển này là của em gái.", "py": "“Zhè běn shū” shì shéi de?", "ctxpy": "Zhè běn shū shì wǒ mèimei de, nà běn shū shì wǒ de."}, {"part": 3, "ctx": "我叫小明，今年十五岁，是学生。我每天六点起床，七点去学校。中午我和同学在学校吃饭。下午五点我回家。我妈妈会做饭，她做的饺子很好吃。晚上我学习中文，十点睡觉。", "zh": "小明每天七点起床。", "t": "Câu này đúng hay sai so với đoạn văn?", "o": [["Đúng"], ["Sai"]], "a": "Sai", "ex": "小明每天六点起床 (6 giờ, không phải 7 giờ).", "sec": "Bài 5. Đọc đoạn văn, chọn Đúng hoặc Sai", "py": "Xiǎomíng měitiān qī diǎn qǐchuáng.", "ctxpy": "Wǒ jiào Xiǎomíng, jīnnián shíwǔ suì, shì xuésheng. Wǒ měitiān liù diǎn qǐchuáng, qī diǎn qù xuéxiào. Zhōngwǔ wǒ hé tóngxué zài xuéxiào chīfàn. Xiàwǔ wǔ diǎn wǒ huí jiā. Wǒ māma huì zuòfàn, tā zuò de jiǎozi hěn hǎochī. Wǎnshang wǒ xuéxí Zhōngwén, shí diǎn shuìjiào."}, {"part": 3, "ctx": null, "zh": "他中午在家吃饭。", "t": "Câu này đúng hay sai so với đoạn văn?", "o": [["Đúng"], ["Sai"]], "a": "Sai", "ex": "他中午在学校吃饭 (ăn ở trường).", "py": "Tā zhōngwǔ zài jiā chīfàn."}, {"part": 3, "ctx": null, "zh": "他妈妈做的饺子很好吃。", "t": "Câu này đúng hay sai so với đoạn văn?", "o": [["Đúng"], ["Sai"]], "a": "Đúng", "ex": "“她做的饺子很好吃”.", "py": "Tā māma zuò de jiǎozi hěn hǎochī."}, {"part": 3, "ctx": null, "zh": "他晚上十点睡觉。", "t": "Câu này đúng hay sai so với đoạn văn?", "o": [["Đúng"], ["Sai"]], "a": "Đúng", "ex": "“晚上我学习中文，十点睡觉”.", "py": "Tā wǎnshang shí diǎn shuìjiào."}, {"part": 4, "zh": "你下午 A 去 B 书店 C 吗 D ？", "pos": "能", "posp": "néng", "o": [["A"], ["B"], ["C"], ["D"]], "a": "A", "py": "Nǐ xiàwǔ qù shūdiàn ma?", "ex": "你下午能去书店吗？ — Chiều nay bạn có đi hiệu sách được không?", "lb": "Vị trí của 能: 你下午 A 去 B 书店 C 吗 D ？", "sec": "Bài 6. Chọn vị trí đúng của từ cho sẵn"}, {"part": 4, "zh": "这个 A 菜 B 好吃 C 了 D ！", "pos": "太", "posp": "tài", "o": [["A"], ["B"], ["C"], ["D"]], "a": "B", "py": "Zhège cài hǎochī le!", "ex": "这个菜太好吃了！ — Món này ngon quá!", "lb": "Vị trí của 太: 这个 A 菜 B 好吃 C 了 D ！"}, {"part": 4, "zh": "我 A 哥哥 B 在 C 工作 D 。", "pos": "医院", "posp": "yīyuàn", "o": [["A"], ["B"], ["C"], ["D"]], "a": "C", "py": "Wǒ gēge zài gōngzuò.", "ex": "我哥哥在医院工作。 — Anh tôi làm việc ở bệnh viện.", "lb": "Vị trí của 医院: 我 A 哥哥 B 在 C 工作 D 。"}, {"part": 4, "zh": "我 A 想 B 买 C 苹果 D 。", "pos": "一些", "posp": "yìxiē", "o": [["A"], ["B"], ["C"], ["D"]], "a": "C", "py": "Wǒ xiǎng mǎi píngguǒ.", "ex": "我想买一些苹果。 — Tôi muốn mua một ít táo.", "lb": "Vị trí của 一些: 我 A 想 B 买 C 苹果 D 。"}, {"part": 4, "zh": "A 上午很热，B 下午 C 下雨 D 。", "pos": "了", "posp": "le", "o": [["A"], ["B"], ["C"], ["D"]], "a": "D", "py": "Shàngwǔ hěn rè, xiàwǔ xiàyǔ.", "ex": "上午很热，下午下雨了。 — Buổi sáng rất nóng, buổi chiều mưa rồi.", "lb": "Vị trí của 了: A 上午很热，B 下午 C 下雨 D 。"}, {"part": 4, "zh": "A 她 B 和 C 妈妈 D 去超市。", "pos": "一起", "posp": "yìqǐ", "o": [["A"], ["B"], ["C"], ["D"]], "a": "D", "py": "Tā hé māma qù chāoshì.", "ex": "她和妈妈一起去超市。 — Cô ấy cùng mẹ đi siêu thị.", "lb": "Vị trí của 一起: A 她 B 和 C 妈妈 D 去超市。"}, {"part": 4, "zh": "今天 A 外边 B 冷，C 我 D 想在家。", "pos": "有点儿", "posp": "yǒudiǎnr", "o": [["A"], ["B"], ["C"], ["D"]], "a": "B", "py": "Jīntiān wàibian lěng, wǒ xiǎng zài jiā.", "ex": "今天外边有点儿冷，我想在家。 — Hôm nay bên ngoài hơi lạnh, tôi muốn ở nhà.", "lb": "Vị trí của 有点儿: 今天 A 外边 B 冷，C 我 D 想在家。"}, {"part": 4, "zh": "妈妈 A 做 B 包子 C 很 D 好吃。", "pos": "的", "posp": "de", "o": [["A"], ["B"], ["C"], ["D"]], "a": "B", "py": "Māma zuò bāozi hěn hǎochī.", "ex": "妈妈做的包子很好吃。 — Bánh bao mẹ làm rất ngon.", "lb": "Vị trí của 的: 妈妈 A 做 B 包子 C 很 D 好吃。"}, {"part": 4, "ord": [["是", "shì"], ["我", "wǒ"], ["他", "tā"], ["的", "de"], ["汉语老师", "Hànyǔ lǎoshī"]], "end": "。", "alts": ["他是我的汉语老师", "我是他的汉语老师"], "a": "他是我的汉语老师。", "o": [], "t": "Bấm lần lượt các từ để xếp thành câu đúng", "lb": "Sắp xếp: 是 / 我 / 他 / 的 / 汉语老师", "ex": "Cũng đúng: 我是他的汉语老师。 — Anh ấy là giáo viên tiếng Trung của tôi.", "sec": "Bài 8. Sắp xếp các từ thành câu hoàn chỉnh"}, {"part": 4, "ord": [["做", "zuò"], ["妈妈", "māma"], ["的", "de"], ["很", "hěn"], ["饺子", "jiǎozi"], ["好吃", "hǎochī"]], "end": "。", "alts": ["妈妈做的饺子很好吃"], "a": "妈妈做的饺子很好吃。", "o": [], "t": "Bấm lần lượt các từ để xếp thành câu đúng", "lb": "Sắp xếp: 做 / 妈妈 / 的 / 很 / 饺子 / 好吃", "ex": "— Sủi cảo mẹ làm rất ngon."}, {"part": 4, "ord": [["在家", "zài jiā"], ["爸爸", "bàba"], ["晚上", "wǎnshang"], ["看书", "kàn shū"], ["九点", "jiǔ diǎn"]], "end": "。", "alts": ["爸爸晚上九点在家看书", "晚上九点爸爸在家看书"], "a": "爸爸晚上九点在家看书。", "o": [], "t": "Bấm lần lượt các từ để xếp thành câu đúng", "lb": "Sắp xếp: 在家 / 爸爸 / 晚上 / 看书 / 九点", "ex": "Cũng đúng: 晚上九点爸爸在家看书。 — 9 giờ tối bố đọc sách ở nhà."}, {"part": 4, "ord": [["想", "xiǎng"], ["你", "nǐ"], ["去", "qù"], ["哪儿", "nǎr"], ["吃", "chī"], ["午饭", "wǔfàn"]], "end": "？", "alts": ["你想去哪儿吃午饭", "午饭你想去哪儿吃"], "a": "你想去哪儿吃午饭？", "o": [], "t": "Bấm lần lượt các từ để xếp thành câu đúng", "lb": "Sắp xếp: 想 / 你 / 去 / 哪儿 / 吃 / 午饭", "ex": "Cũng đúng: 午饭你想去哪儿吃？ — Bạn muốn đi đâu ăn trưa?"}, {"part": 4, "ord": [["有", "yǒu"], ["桌子", "zhuōzi"], ["一只", "yì zhī"], ["下面", "xiàmiàn"], ["小猫", "xiǎo māo"]], "end": "。", "alts": ["桌子下面有一只小猫"], "a": "桌子下面有一只小猫。", "o": [], "t": "Bấm lần lượt các từ để xếp thành câu đúng", "lb": "Sắp xếp: 有 / 桌子 / 一只 / 下面 / 小猫", "ex": "— Dưới bàn có một con mèo nhỏ."}, {"part": 4, "ord": [["和朋友", "hé péngyou"], ["我", "wǒ"], ["去", "qù"], ["一起", "yìqǐ"], ["看电影", "kàn diànyǐng"]], "end": "。", "alts": ["我和朋友一起去看电影"], "a": "我和朋友一起去看电影。", "o": [], "t": "Bấm lần lượt các từ để xếp thành câu đúng", "lb": "Sắp xếp: 和朋友 / 我 / 去 / 一起 / 看电影", "ex": "— Tôi cùng bạn đi xem phim."}, {"part": 4, "ord": [["不", "bù"], ["今天", "jīntiān"], ["我", "wǒ"], ["上课", "shàngkè"], ["去", "qù"]], "end": "。", "alts": ["今天我不去上课", "我今天不去上课"], "a": "今天我不去上课。", "o": [], "t": "Bấm lần lượt các từ để xếp thành câu đúng", "lb": "Sắp xếp: 不 / 今天 / 我 / 上课 / 去", "ex": "Cũng đúng: 我今天不去上课。 — Hôm nay tôi không đi học."}, {"part": 4, "ord": [["多少", "duōshao"], ["这", "zhè"], ["书", "shū"], ["钱", "qián"], ["本", "běn"]], "end": "？", "alts": ["这本书多少钱"], "a": "这本书多少钱？", "o": [], "t": "Bấm lần lượt các từ để xếp thành câu đúng", "lb": "Sắp xếp: 多少 / 这 / 书 / 钱 / 本", "ex": "— Quyển sách này bao nhiêu tiền?"}, {"part": 4, "wr": 1, "lb": "9.1", "o": [], "a": "", "ex": "今天下午我要去上课，晚上我在家看电影。", "t": "Dịch sang tiếng Trung: Chiều nay tôi phải đi học, buổi tối tôi ở nhà xem phim.", "ph": "Gõ câu tiếng Trung…", "sec": "Bài 9. Dịch Việt – Trung, Trung – Việt (cô giáo chấm, không tính vào điểm tự động)"}, {"part": 4, "wr": 1, "lb": "9.2", "o": [], "a": "", "ex": "这个商店的衣服很便宜。我想买一些。", "t": "Dịch sang tiếng Trung: Quần áo ở cửa hàng này rất rẻ. Tôi muốn mua một ít.", "ph": "Gõ câu tiếng Trung…"}, {"part": 4, "wr": 1, "lb": "9.3", "o": [], "a": "", "ex": "我家有四口人。我爸爸是医生。", "t": "Dịch sang tiếng Trung: Nhà tôi có bốn người. Bố tôi là bác sĩ.", "ph": "Gõ câu tiếng Trung…"}, {"part": 4, "wr": 1, "lb": "9.4", "o": [], "a": "", "ex": "昨天很热，今天有点儿冷。", "t": "Dịch sang tiếng Trung: Hôm qua rất nóng, hôm nay hơi lạnh.", "ph": "Gõ câu tiếng Trung…"}, {"part": 4, "wr": 1, "lb": "9.5", "o": [], "a": "", "ex": "Bây giờ là 8 giờ, chúng ta đến trường nhé.", "zh": "现在八点，我们去学校吧。", "say": 1, "t": "Dịch sang tiếng Việt", "ph": "Gõ câu tiếng Việt…", "py": "Xiànzài bā diǎn, wǒmen qù xuéxiào ba."}, {"part": 4, "wr": 1, "lb": "9.6", "o": [], "a": "", "ex": "Khi trời mưa, tôi không muốn ra ngoài chơi.", "zh": "下雨的时候，我不想去外边玩。", "say": 1, "t": "Dịch sang tiếng Việt", "ph": "Gõ câu tiếng Việt…", "py": "Xiàyǔ de shíhou, wǒ bù xiǎng qù wàibian wán."}, {"part": 4, "wr": 1, "lb": "9.7", "o": [], "a": "", "ex": "Cô ấy là chị gái tôi, cũng là giáo viên tiếng Trung của tôi.", "zh": "她是我姐姐，也是我的汉语老师。", "say": 1, "t": "Dịch sang tiếng Việt", "ph": "Gõ câu tiếng Việt…", "py": "Tā shì wǒ jiějie, yě shì wǒ de Hànyǔ lǎoshī."}, {"part": 4, "wr": 1, "lb": "9.8", "o": [], "a": "", "ex": "Món Trung Quốc bạn tôi nấu vô cùng ngon.", "zh": "我朋友做的中国菜非常好吃。", "say": 1, "t": "Dịch sang tiếng Việt", "ph": "Gõ câu tiếng Việt…", "py": "Wǒ péngyou zuò de Zhōngguó cài fēicháng hǎochī."}, {"part": 4, "wr": 1, "lb": "10.1 (小狗、桌子)", "img": "t1.png", "zh": "小狗、桌子", "keys": ["小狗", "桌子"], "t": "Nhìn tranh, tự đặt một câu có dùng từ cho sẵn", "ph": "Gõ câu tiếng Trung…", "o": [], "a": "", "ex": "小狗在桌子下面。", "sec": "Bài 10. Nhìn tranh đặt câu (cô giáo chấm, không tính vào điểm tự động)", "py": "Xiǎo gǒu, zhuōzi"}, {"part": 4, "wr": 1, "lb": "10.2 (看书)", "img": "t2.png", "zh": "看书", "keys": ["看书"], "t": "Nhìn tranh, tự đặt một câu có dùng từ cho sẵn", "ph": "Gõ câu tiếng Trung…", "o": [], "a": "", "ex": "她在看书。/ 她喜欢看书。", "py": "Kàn shū"}, {"part": 4, "wr": 1, "lb": "10.3 (下雨)", "img": "t3.png", "zh": "下雨", "keys": ["下雨"], "t": "Nhìn tranh, tự đặt một câu có dùng từ cho sẵn", "ph": "Gõ câu tiếng Trung…", "o": [], "a": "", "ex": "今天下雨。/ 外边下雨了。", "py": "Xiàyǔ"}, {"part": 4, "wr": 1, "lb": "10.4 (七点、起床)", "img": "t4.png", "zh": "七点、起床", "keys": ["七点", "起床"], "t": "Nhìn tranh, tự đặt một câu có dùng từ cho sẵn", "ph": "Gõ câu tiếng Trung…", "o": [], "a": "", "ex": "我每天七点起床。", "py": "Qī diǎn, qǐchuáng"}, {"part": 4, "wr": 1, "lb": "10.5 (医生、医院)", "img": "t5.png", "zh": "医生、医院", "keys": ["医生", "医院"], "t": "Nhìn tranh, tự đặt một câu có dùng từ cho sẵn", "ph": "Gõ câu tiếng Trung…", "o": [], "a": "", "ex": "他是医生，他在医院工作。", "py": "Yīshēng, yīyuàn"}, {"part": 4, "wr": 1, "lb": "10.6 (苹果、好吃)", "img": "t6.png", "zh": "苹果、好吃", "keys": ["苹果", "好吃"], "t": "Nhìn tranh, tự đặt một câu có dùng từ cho sẵn", "ph": "Gõ câu tiếng Trung…", "o": [], "a": "", "ex": "苹果很好吃。", "py": "Píngguǒ, hǎochī"}];
+
+/* ===================== TIỆN ÍCH ===================== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const blanks = s => esc(s).replace(/___/g, '<span class="b">&nbsp;</span>');
+const hlText = (s, h) => h ? esc(s).replace(new RegExp(h.split("|").sort((a, b) => b.length - a.length).join("|"), "g"), m => `<span class="hl">${m}</span>`) : esc(s);
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const IS_GAS = typeof google !== "undefined" && google.script && google.script.run;
+/* Link ứng dụng web Apps Script nhận kết quả khi trang chạy ngoài Google (GitHub Pages) */
+const EXEC_URL = "https://script.google.com/macros/s/AKfycbym1qbivFhhz9cwDNxS5IwM3sf3YVpTv4xQmVrAuZM8PHt7fjDeMDdfSW50vARhin5u/exec";
+const MODE = IS_GAS ? "gas" : (/\.github\.io$|\.netlify\.app$/.test(location.hostname) || /[?&]online=1/.test(location.search) ? "post" : "demo");
+
+/* Đọc tiếng Trung bằng giọng của máy */
+let voices = [];
+if ("speechSynthesis" in window) { voices = speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => voices = speechSynthesis.getVoices(); }
+function speak(t) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t.replace(/_+/g, "").replace(/……/g, "").replace(/ \/ /g, "，"));
+  u.lang = "zh-CN"; u.rate = 0.8;
+  const v = voices.find(v => /zh[-_]CN/i.test(v.lang) && /Xiaoxiao|Natural|Online/i.test(v.name)) || voices.find(v => /zh[-_]CN/i.test(v.lang));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) { e.stopPropagation(); speak(b.dataset.say); } }, true);
+
+/* Ẩn / hiện pinyin */
+function setPy(on) { document.body.classList.toggle("no-py", !on); $("#pyTog").setAttribute("aria-pressed", on); store.set("py", on ? "1" : "0"); }
+$("#pyTog").onclick = () => setPy(document.body.classList.contains("no-py"));
+setPy(store.get("py") !== "0");
+
+/* ===================== MÀN HÌNH BẮT ĐẦU ===================== */
+let student = null, startedAt = null, CLASSMODE = false;
+$("#inName").value = store.get("name") || "";
+$("#inClass").value = store.get("class") || "";
+if (MODE === "demo") $("#demoBanner").hidden = false;
+$("#btnStart").onclick = () => {
+  const name = $("#inName").value.trim().replace(/\s+/g, " "), lop = $("#inClass").value.trim();
+  if (name.length < 2) { $("#startErr").textContent = "Vui lòng nhập họ và tên trước khi làm bài."; $("#inName").focus(); return; }
+  store.set("name", name); store.set("class", lop);
+  student = { name, lop }; startedAt = Date.now();
+  $("#who").textContent = name + (lop ? " · " + lop : "");
+  $("#vStart").hidden = true; $("#tabs").hidden = false;
+  const dr = store.get(SAVEK()); renderQuiz(); loadDraft(dr);
+  show("vocab");
+};
+$("#inName").addEventListener("keydown", e => { if (e.key === "Enter") $("#inClass").focus(); });
+$("#inClass").addEventListener("keydown", e => { if (e.key === "Enter") $("#btnStart").click(); });
+
+const SCR = {}; let curView = null;
+function show(v) {
+  if (curView) SCR[curView] = scrollY;
+  $("#vVocab").hidden = v !== "vocab"; $("#vGram").hidden = v !== "gram"; $("#vSpeak").hidden = v !== "speak"; $("#vQuiz").hidden = v !== "quiz"; document.body.classList.toggle("lopmode", CLASSMODE);
+  $("#submitbar").hidden = v !== "quiz" || submitted || CLASSMODE;
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  const y = SCR[v] || 0; curView = v; requestAnimationFrame(() => scrollTo({ top: y }));
+}
+$$("#tabs button").forEach(b => b.onclick = () => show(b.dataset.v));
+
+/* ===================== ÔN TỪ VỰNG ===================== */
+let curList = VOCAB;
+const pic = w => w.emo ? `<div class="emo">${w.emo}</div>` : `<div class="emo phr">${esc(w.ez)}</div>`;
+const exh = w => `<div class="z">${esc(w.ez)}</div><div class="py">${esc(w.ep)}</div><div class="v">${esc(w.ev)}</div>`;
+function renderCards(gi) {
+  $$("#groupChips button").forEach((b, i) => b.classList.toggle("on", gi < 0 ? i === GROUPS.length : i === gi));
+  const list = curList = gi < 0 ? VOCAB : GROUPS[gi].words.map(toW);
+  $("#cards").innerHTML = list.map(w => `<div class="fc" tabindex="0" role="button" aria-label="${esc(w.zh)}"><div class="in">
+    <div class="face front"><button class="spk" data-say="${esc(w.zh)}" aria-label="Nghe">🔊</button>${pic(w)}<div class="w${w.zh.length >= 4 ? " l4" : ""}">${esc(w.zh)}</div></div>
+    <div class="face back"><div class="w2">${esc(w.zh)}</div><div class="py">${esc(w.py)}</div><div class="vi">${esc(w.vi)}</div><div class="bx">${exh(w)}</div></div></div></div>`).join("");
+  $$("#cards .fc").forEach(c => { const f = () => c.classList.toggle("flip"); c.onclick = f; c.onkeydown = e => { if (e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); f(); } }; });
+}
+/* Chiếu từng từ toàn màn hình */
+let pi = 0, pList = [];
+function pShow() { const w = pList[pi]; $("#pres").classList.remove("open"); $("#pImg").innerHTML = w.emo || esc(w.ez); $("#pImg").className = w.emo ? "emo" : "emo phr"; $("#pZh").textContent = w.zh; $("#pZh").style.setProperty("--n", Math.max(2, w.zh.length)); $("#pPy").textContent = w.py; $("#pVi").textContent = w.vi; $("#pEx").innerHTML = exh(w); $("#pSay").dataset.say = w.zh; $("#pNo").textContent = `${pi + 1} / ${pList.length}`; }
+function pGo(d) { pi = (pi + d + pList.length) % pList.length; pShow(); }
+function pOpen() { pList = curList; pi = 0; pShow(); $("#pres").hidden = false; document.body.style.overflow = "hidden"; const el = document.documentElement; if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
+function pClose() { $("#pres").hidden = true; document.body.style.overflow = ""; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+$("#btnPres").onclick = pOpen; $("#pX").onclick = pClose; $("#pPrev").onclick = () => pGo(-1); $("#pNext").onclick = () => pGo(1);
+const pFlip = () => $("#pres").classList.toggle("open");
+$("#pBody").onclick = pFlip; $("#pFlip").onclick = pFlip;
+$("#pPyTog").onclick = () => $("#pyTog").click();
+document.addEventListener("keydown", e => {
+  if ($("#pres").hidden) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); pGo(1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); pGo(-1); }
+  else if (e.key === " " || e.key === "Enter") { e.preventDefault(); pFlip(); }
+  else if (e.key === "Escape") pClose();
+});
+$("#groupChips").innerHTML = GROUPS.map(g => `<button>${esc(g.name)}</button>`).join("") + `<button>Tất cả ${VOCAB.length} từ</button>`;
+$$("#groupChips button").forEach((b, i) => b.onclick = () => renderCards(i < GROUPS.length ? i : -1));
+renderCards(0);
+
+/* ===================== ÔN NGỮ PHÁP ===================== */
+$("#gramList").innerHTML = GRAMMAR.map((g, i) => `<div class="gp"><h3><span class="n">${i + 1}</span><span>${esc(g.t)}<br><span class="zh" style="font-size:15px;color:var(--soft)">${esc(g.zh)}</span></span></h3>
+  <div class="f">${esc(g.f)}</div>
+  ${g.ex.map(([z, p, v]) => `<div class="ex"><button class="spk" data-say="${esc(z)}" aria-label="Nghe">🔊</button><div class="t"><div class="z">${hlText(z, g.hl)}</div><div class="py">${esc(p)}</div><div class="v">${esc(v)}</div></div></div>`).join("")}
+  ${g.note ? `<p class="hint" style="margin-top:8px">👉 ${esc(g.note)}</p>` : ""}</div>`).join("");
+
+/* ===================== KHẨU NGỮ ===================== */
+const ln = (z, p, v) => `<div class="ln"><button class="spk" data-say="${esc(z)}" aria-label="Nghe">🔊</button><div><div class="z">${esc(z)}</div><div class="py">${esc(p)}</div>${v ? `<div class="v">${esc(v)}</div>` : ""}</div></div>`;
+function renderSpeak(k) {
+  $$("#spChips button").forEach((b, i) => b.classList.toggle("on", i === k));
+  const s = SPEAK[k], box = (id, ph, r) => `<textarea class="wri spw" data-k="sp${k}_${id}" rows="${r}" lang="zh" placeholder="${ph}"></textarea>`;
+  $("#spBody").innerHTML = `<h3 class="sechd">${esc(s.t)}${s.zh ? ` · <span class="zh">${esc(s.zh)}</span> <span class="py">${esc(s.py)}</span>` : ""}</h3>
+    <div class="alt"><b>Từ thay thế:</b> ${s.alt.split(" · ").map(x => `<span>${esc(x)}</span>`).join("")}</div>`
+    + s.it.map((x, i) => `<div class="sp"><div class="ln"><span class="no">${i + 1}</span><div>${ln(...x.q)}</div></div>
+      <button class="btn ghost spb">💡 Xem câu mẫu</button><div class="ans" hidden>${ln(...x.a)}</div>${box(i, "Câu của em…", 1)}</div>`).join("")
+    + (s.talk ? `<div class="sp"><h3>🎤 Bài nói mẫu</h3><button class="btn ghost spb">💡 Xem bài nói mẫu</button><div class="ans" hidden>${ln(...s.talk)}</div>${box("talk", "Bài nói của em…", 4)}</div>` : "");
+  $$("#spBody .spb").forEach(b => b.onclick = () => { const a = b.nextElementSibling; a.hidden = !a.hidden; b.textContent = (a.hidden ? "💡 Xem " : "🙈 Ẩn ") + (b.textContent.includes("bài nói") ? "bài nói mẫu" : "câu mẫu"); });
+  $$("#spBody .spw").forEach(t => { t.value = store.get(t.dataset.k) || ""; t.oninput = () => store.set(t.dataset.k, t.value); });
+}
+$("#spChips").innerHTML = SPEAK.map(s => `<button>${esc(s.name)}</button>`).join("");
+$$("#spChips button").forEach((b, i) => b.onclick = () => renderSpeak(i));
+renderSpeak(0);
+
+/* ===================== BÀI KIỂM TRA ===================== */
+let QUESTIONS = [], submitted = false;
+function buildQuiz() {
+  return QDATA.map(d => ({ ...d, opts: d.o.map(([v, py]) => ({ v, zh: /[\u4e00-\u9fff]/.test(v), py })), ans: d.a, alts: d.alts && d.alts.map(x => x + d.end), label: d.lb || d.zh || d.t, explain: d.ex }));
+}
+const PARTS = { 1: "Phần 1 · Cơ bản — Từ vựng", 2: "Phần 1 · Cơ bản — Điền từ, chọn đáp án", 3: "Phần 2 · Nâng cao — Đọc hiểu", 4: "Phần 2 · Nâng cao — Viết câu" };
+const isOk = q => q.pick != null && (q.alts ? q.alts.includes(q.pick) : q.pick === q.ans);
+const SAVEK = () => "hsk1ot:" + (student ? student.name + "|" + student.lop : "");
+const nl = t => t.replace(/\n/g, "<br>");
+function renderQuiz() {
+  QUESTIONS = buildQuiz();
+  let html = "", last = 0;
+  QUESTIONS.forEach((q, i) => {
+    if (q.part !== last) { last = q.part; html += `<div class="part"><h3>${PARTS[q.part]}</h3><span class="pts">${QUESTIONS.filter(x => x.part === q.part).length} câu</span></div>`;
+    }
+    if (q.sec) html += `<h3 class="sechd" id="sec${i}">${esc(q.sec)}</h3>`;
+    if (q.ctx) html += `<div class="ctx">${esc(q.ctx)}<div class="py">${esc(q.ctxpy)}</div></div>`;
+    const zt = q.pos ? esc(q.zh).replace(/ ?([ABCD]) ?/g, '<span class="poshd">$1</span>') : nl(blanks(q.zh));
+    const stem = (q.zh ? `<div class="z${q.big ? " zbig" : ""}">${zt}</div><div class="py">${nl(blanks(q.py))}</div>` : "") + (q.pos ? `<div class="posw zh">${esc(q.pos)}<span class="py">${esc(q.posp)}</span></div>` : "") + (q.t ? `<div class="ask">${esc(q.t)}</div>` : "");
+    const opts = q.wr ? `<textarea class="wri" data-q="${i}" rows="2" lang="zh" placeholder="${esc(q.ph)}"></textarea><div class="wwarn" hidden></div>${CLASSMODE ? `<button class="btn ghost wshow" data-q="${i}">💡 Xem câu mẫu</button>` : ""}` : q.ord ? `<div class="ordl" data-q="${i}"></div><div class="ordp">${q.ord.map(([z, p], k) => `<button class="tile" data-q="${i}" data-k="${k}">${esc(z)}<small class="py">${esc(p)}</small></button>`).join("")}</div>` : q.pos ? q.opts.map(o => `<button class="opt" data-q="${i}" data-o="${o.v}">${o.v}</button>`).join("") : q.opts.map((o, k) => `<button class="opt" data-q="${i}" data-o="${esc(o.v)}"><span class="k">${"ABCDEF"[k]}.</span><span class="c">${o.zh ? `<span class="z">${esc(o.v)}</span>` : `<span class="v">${esc(o.v)}</span>`}${o.py ? `<br><span class="py">${esc(o.py)}</span>` : ""}</span></button>`).join("");
+    html += `<div class="q${q.img ? " hasimg" : ""}" id="q${i}">${q.img ? `<img class="qimg" src="${q.img}" alt="" loading="lazy">` : ""}<div class="qb"><div class="head"><span class="no">${i + 1}</span><div class="stem">${stem}</div>${q.say ? `<button class="spk" data-say="${esc(q.zh.replace(/\n/g, "，"))}" aria-label="Nghe">🔊</button>` : ""}</div>
+      <div class="opts${q.pos ? " pos" : q.ord ? " ord" : ""}">${opts}</div><div class="explain" hidden></div></div></div>`;
+  });
+  $("#quiz").innerHTML = html;
+  $("#secNav").innerHTML = QUESTIONS.map((q, i) => q.sec ? `<button data-i="${i}">${q.sec.match(/^Bài \d+/)[0]}</button>` : "").join("");
+  $$("#secNav button").forEach(b => b.onclick = () => $("#sec" + b.dataset.i).scrollIntoView({ behavior: "smooth" }));
+  $$("#quiz .wri").forEach(t => t.oninput = () => { const q = QUESTIONS[t.dataset.q], v = t.value.trim(); q.pick = v || null; const w = t.nextElementSibling, miss = (q.keys || []).filter(k => !v.includes(k)); w.hidden = !v || !miss.length; w.textContent = `⚠ Câu chưa có từ “${miss.join("、")}”.`; updateProg(); });
+  QUESTIONS.forEach((q, i) => { if (q.ord) { q.seq = []; drawOrd(i); } });
+  $$("#quiz .ordp .tile").forEach(b => b.onclick = () => { const q = QUESTIONS[b.dataset.q]; if (submitted || (CLASSMODE && isOk(q))) return; q.seq.push(+b.dataset.k); drawOrd(+b.dataset.q); updateProg(); });
+  $$("#quiz .wshow").forEach(b => b.onclick = () => { const ex = $("#q" + b.dataset.q + " .explain"); ex.hidden = false; ex.innerHTML = "💡 Câu mẫu: <span class=\"zh\">" + esc(QUESTIONS[b.dataset.q].explain) + "</span>"; });
+  $$("#quiz .opt").forEach(b => b.onclick = () => {
+    const q = QUESTIONS[b.dataset.q];
+    if (submitted || (CLASSMODE && isOk(q))) return;
+    q.pick = b.dataset.o;
+    if (CLASSMODE) { // chiếu trên lớp: báo đúng/sai ngay, chọn sai được chọn lại
+      const ok = q.pick === q.ans, box = $("#q" + b.dataset.q);
+      b.classList.add(ok ? "right" : "wrong");
+      if (ok) { box.classList.add("ok"); const ex = box.querySelector(".explain"); ex.hidden = false; ex.textContent = "✅ " + q.explain; }
+      return;
+    }
+    b.parentElement.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b));
+    $("#confirm").classList.remove("show");
+    updateProg();
+  });
+  updateProg();
+}
+/* Sắp xếp câu: bấm từ để xếp, bấm lại từ đã xếp để bỏ ra */
+function drawOrd(i) {
+  const q = QUESTIONS[i], box = $("#q" + i), l = box.querySelector(".ordl");
+  l.classList.remove("right", "wrong");
+  l.innerHTML = q.seq.map((k, n) => `<button class="tile" data-n="${n}">${esc(q.ord[k][0])}<small class="py">${esc(q.ord[k][1])}</small></button>`).join("") || "Bấm các từ bên dưới…";
+  box.querySelectorAll(".ordp .tile").forEach((b, k) => b.classList.toggle("used", q.seq.includes(k)));
+  q.pick = q.seq.length === q.ord.length ? q.seq.map(k => q.ord[k][0]).join("") + q.end : null;
+  l.querySelectorAll(".tile").forEach(b => b.onclick = () => { if (submitted || (CLASSMODE && isOk(q))) return; q.seq.splice(+b.dataset.n, 1); drawOrd(i); updateProg(); });
+  if (CLASSMODE && q.pick) { const ok = isOk(q); l.classList.add(ok ? "right" : "wrong"); if (ok) { box.classList.add("ok"); const ex = box.querySelector(".explain"); ex.hidden = false; ex.innerHTML = `✅ <b class="zh">${esc(q.pick)}</b> ` + esc(q.explain); } }
+}
+/* Tự lưu bài đang làm dở */
+function saveDraft() { if (student && !CLASSMODE && !submitted) store.set(SAVEK(), JSON.stringify(QUESTIONS.map(q => q.ord ? q.seq : q.pick ?? null))); }
+function loadDraft(raw) {
+  let d; try { d = JSON.parse(raw || "null"); } catch (e) {}
+  if (!Array.isArray(d) || d.length !== QUESTIONS.length) return;
+  d.forEach((v, i) => { const q = QUESTIONS[i], box = $("#q" + i); if (v == null) return;
+    if (q.ord) { q.seq = v; drawOrd(i); }
+    else if (q.wr) { const t = box.querySelector(".wri"); t.value = v; t.oninput(); }
+    else { q.pick = v; box.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x.dataset.o === v)); } });
+  updateProg();
+}
+function updateProg() {
+  saveDraft();
+  const done = QUESTIONS.filter(q => q.pick != null).length;
+  $("#progTxt").textContent = `Đã làm ${done}/${QUESTIONS.length} câu`;
+  $("#progBar").style.width = (done / QUESTIONS.length * 100) + "%";
+}
+renderQuiz();
+
+$("#btnSubmit").onclick = () => {
+  const left = QUESTIONS.filter(q => q.pick == null).length;
+  if (left > 0) {
+    $("#confirmMsg").innerHTML = `Bạn còn <b>${left} câu</b> chưa làm. Câu bỏ trống sẽ không có điểm.`;
+    $("#confirm").classList.add("show"); $("#confirm").scrollIntoView({ behavior: "smooth", block: "center" });
+    const first = QUESTIONS.findIndex(q => q.pick == null);
+    $("#btnCancel").onclick = () => { $("#confirm").classList.remove("show"); $("#q" + first).scrollIntoView({ behavior: "smooth", block: "center" }); };
+    return;
+  }
+  doSubmit();
+};
+$("#btnConfirm").onclick = () => doSubmit();
+
+let lastPayload = null;
+function doSubmit() {
+  if (submitted) return;
+  submitted = true; store.set(SAVEK(), "");
+  $("#confirm").classList.remove("show"); $("#submitbar").hidden = true;
+  const score = { 1: 0, 2: 0, 3: 0, 4: 0 }, max = { 1: 0, 2: 0, 3: 0, 4: 0 }, wrongs = [], writes = [];
+  QUESTIONS.forEach((q, i) => {
+    if (q.wr) { const box = $("#q" + i); box.querySelector(".wri").readOnly = true; box.classList.add("wdone"); writes.push(`${q.lb}: ${q.pick || "(bỏ trống)"}`);
+      const ex = box.querySelector(".explain"); ex.hidden = false; ex.innerHTML = "✍ Câu này cô giáo sẽ chấm.<br>💡 Câu mẫu: <span class=\"zh\">" + esc(q.explain) + "</span>"; return; }
+    max[q.part]++;
+    const ok = isOk(q); if (ok) score[q.part]++;
+    else wrongs.push(`Câu ${i + 1}: ${q.label}${q.pick ? " (chọn " + q.pick + ")" : " (bỏ trống)"}`);
+    const box = $("#q" + i); box.classList.add(ok ? "ok" : "bad");
+    box.querySelector(".opts").classList.add("locked"); if (q.ord) box.querySelector(".ordl").classList.add(ok ? "right" : "wrong");
+    box.querySelectorAll(".opt").forEach(b => { if (b.dataset.o === q.ans) b.classList.add("right"); else if (b.dataset.o === q.pick) b.classList.add("wrong"); });
+    const ex = box.querySelector(".explain"); ex.hidden = false;
+    ex.innerHTML = (ok ? "✅ Đúng. " : `❌ Đáp án đúng: <b class="zh">${esc(q.ans)}</b>. `) + esc(q.explain);
+  });
+  const total = Object.values(score).reduce((a, b) => a + b, 0), totalMax = QUESTIONS.filter(q => !q.wr).length;
+  const diem10 = Math.round(total / totalMax * 100) / 10;
+  const minutes = Math.max(1, Math.round((Date.now() - startedAt) / 60000));
+  lastPayload = { bai: BAI, labels: LABELS, name: student.name, lop: student.lop, p1: score[1], p2: score[2], p3: score[3], p4: score[4], total, max: totalMax, diem10, minutes, wrong: (writes.length ? "✍ VIẾT CÂU: " + writes.join(" ‖ ") + "\n" : "") + wrongs.join("\n") };
+  $("#result").innerHTML = `<div class="result"><div>Kết quả của <b>${esc(student.name)}</b></div>
+    <div class="score">${diem10.toFixed(1)}<span style="font-size:22px;color:var(--soft)"> / 10</span></div>
+    <div style="color:var(--soft)">Đúng ${total}/${totalMax} câu · làm trong ${minutes} phút</div>
+    <table>${[1, 2, 3, 4].map(p => `<tr><td>${LABELS[p - 1]}</td><td>${score[p]}/${max[p]}</td></tr>`).join("")}</table>
+    ${QUESTIONS.some(q => q.wr) ? `<p class="hint">✍ 14 câu dịch và nhìn tranh đặt câu (Bài 9, 10) đã gửi cho cô giáo chấm riêng.</p>` : ""}<div class="save wait" id="saveMsg">Đang gửi kết quả cho thầy cô…</div>
+    <button class="btn ghost" id="btnRetry" hidden style="margin-top:10px">Gửi lại kết quả</button>
+    <p class="hint">Kéo lên để xem lại từng câu: câu đúng viền xanh, câu sai viền đỏ kèm đáp án.</p></div>`;
+  $("#btnRetry").onclick = sendResult;
+  $("#result").scrollIntoView({ behavior: "smooth" });
+  sendResult();
+}
+function sendResult() {
+  const msg = $("#saveMsg"), retry = $("#btnRetry");
+  msg.className = "save wait"; msg.textContent = "Đang gửi kết quả cho thầy cô…"; retry.hidden = true;
+  const ok = () => { msg.className = "save ok"; msg.textContent = "✓ Đã gửi kết quả cho thầy cô."; };
+  const fail = err => { msg.className = "save fail"; msg.textContent = "Chưa gửi được kết quả (" + (err && err.message ? err.message : "lỗi mạng") + "). Bấm “Gửi lại kết quả”."; retry.hidden = false; };
+  if (MODE === "gas") google.script.run.withSuccessHandler(ok).withFailureHandler(fail).saveResult(lastPayload);
+  else if (MODE === "post") {
+    // text/plain để trình duyệt gửi thẳng, không cần bước kiểm tra CORS
+    fetch(EXEC_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(lastPayload) })
+      .then(r => r.json())
+      .then(j => j && j.ok ? ok() : fail({ message: (j && j.error) || "máy chủ không nhận" }))
+      .catch(fail);
+  }
+  else setTimeout(() => { console.log("[Chế độ thử] Kết quả sẽ gửi:", lastPayload); msg.className = "save ok"; msg.textContent = "✓ (Chế độ thử) Kết quả hợp lệ, chưa gửi lên Google Sheet."; }, 600);
+}
+</script>
+</body>
+</html>
